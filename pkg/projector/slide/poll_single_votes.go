@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/OpenSlides/openslides-go/datastore/dsfetch"
 	"github.com/OpenSlides/openslides-go/datastore/dsmodels"
 	"github.com/OpenSlides/openslides-go/datastore/dstypes"
 	"github.com/OpenSlides/openslides-projector-service/pkg/viewmodels"
@@ -70,6 +71,7 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 		return nil, fmt.Errorf("could not load poll id %w", err)
 	}
 
+	var pollConfigID dsfetch.Maybe[int]
 	var maxColumns int
 	var nameOrderString dstypes.Meeting_PollProjectionNameOrderFirst
 	var usersEnableVoteDelegations bool
@@ -78,12 +80,24 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 	req.Fetch.Meeting_PollProjectionNameOrderFirst(poll.MeetingID).Lazy(&nameOrderString)
 	req.Fetch.Meeting_UsersEnableVoteDelegations(poll.MeetingID).Lazy(&usersEnableVoteDelegations)
 	req.Fetch.Meeting_UsersForbidDelegatorToVote(poll.MeetingID).Lazy(&usersForbidDelegatorToVote)
+	if strings.HasPrefix(poll.ContentObjectID, "assignment") {
+		req.Fetch.Meeting_AssignmentPollConfigID(poll.MeetingID).Lazy(&pollConfigID)
+	} else if strings.HasPrefix(poll.ContentObjectID, "topic") {
+		req.Fetch.Meeting_TopicPollConfigID(poll.MeetingID).Lazy(&pollConfigID)
+	} else if strings.HasPrefix(poll.ContentObjectID, "motion") {
+		req.Fetch.Meeting_MotionPollConfigID(poll.MeetingID).Lazy(&pollConfigID)
+	}
 	if err := req.Fetch.Execute(ctx); err != nil {
 		return nil, fmt.Errorf("could not load meeting settings: %w", err)
 	}
 
 	var sortByResult bool
-	req.Fetch.MeetingPollSetting_SortResultByVotes(poll.MeetingID).Lazy(&sortByResult)
+	if configID, ok := pollConfigID.Value(); ok {
+		req.Fetch.MeetingPollSetting_SortResultByVotes(configID).Lazy(&sortByResult)
+		if err := req.Fetch.Execute(ctx); err != nil {
+			return nil, fmt.Errorf("could not load meeting poll settings: %w", err)
+		}
+	}
 
 	if nameOrderString == "" {
 		nameOrderString = dstypes.Meeting_PollProjectionNameOrderFirstLastName
