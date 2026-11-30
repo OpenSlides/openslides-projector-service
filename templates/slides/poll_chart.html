@@ -51,18 +51,21 @@
                   </td>
                 </tr>
               {{ end }}
-              {{ if eq .Poll.Config.OnehundredPercentBase "cast" }}
-                <tr class="valid-votes-row">
-                  <td>{{ Loc.Get "Casted ballots" }}</td>
-                  <td class="result-cell-definition">{{ template "votesValue" .Data.TotalValidvotes }}</td>
-                  <td class="result-cell-definition">100 %</td>
-                </tr>
-              {{ else }}
+              {{ if or (ne .Poll.Config.OnehundredPercentBase "cast") (not .Data.TotalInvalidvotes.IsZero) }}
                 <tr class="valid-votes-row">
                   <td>{{ Loc.Get "Valid votes" }}</td>
                   <td class="result-cell-definition">{{ template "votesValue" .Data.TotalValidvotes }}</td>
                   {{ if .Data.PercValidvotes }}
                     <td class="result-cell-definition">{{ .Data.PercValidvotes }} %</td>
+                  {{ end }}
+                </tr>
+              {{ end }}
+              {{ if not .Data.TotalInvalidvotes.IsZero }}
+                <tr class="invalid-votes-row">
+                  <td>{{ Loc.Get "Invalid votes" }}</td>
+                  <td class="result-cell-definition">{{ template "votesValue" .Data.TotalInvalidvotes }}</td>
+                  {{ if .Data.PercInvalidvotes }}
+                    <td class="result-cell-definition">{{ .Data.PercInvalidvotes }} %</td>
                   {{ end }}
                 </tr>
               {{ end }}
@@ -77,6 +80,15 @@
                   <td>{{ Loc.Get "Present entitled users" }}</td>
                   <td class="result-cell-definition">{{ .Data.EntitledUsersPresent }}</td>
                   <td class="result-cell-definition">100 %</td>
+                </tr>
+              {{ end }}
+              {{ if or (eq .Poll.Config.OnehundredPercentBase "cast") (not .Data.TotalInvalidvotes.IsZero) }}
+                <tr class="valid-votes-row">
+                  <td>{{ Loc.Get "Casted ballots" }}</td>
+                  <td class="result-cell-definition">{{ template "votesValue" .Data.TotalValidvotes }}</td>
+                  {{ if eq .Poll.Config.OnehundredPercentBase "cast" }}
+                    <td class="result-cell-definition">100 %</td>
+                  {{ end }}
                 </tr>
               {{ end }}
             </tbody>

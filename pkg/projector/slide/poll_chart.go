@@ -31,6 +31,8 @@ type pollSlideChartProjectionData struct {
 	EntitledUsersPresent int
 	TotalValidvotes      decimal.Decimal
 	PercValidvotes       string
+	TotalInvalidvotes    decimal.Decimal
+	PercInvalidvotes     string
 	ResultTitle          string
 	ChartData            string
 	ChartIcon            string
@@ -117,6 +119,11 @@ func pollChartSlideHandler(ctx context.Context, req *projectionRequest) (map[str
 			data.PercValidvotes = data.TotalValidvotes.Div(onehundredPercentBase).Mul(decimal.NewFromInt(100)).Round(3).String()
 		}
 
+		data.TotalInvalidvotes = decimal.NewFromInt(int64(result.Invalid))
+		if !onehundredPercentBase.IsZero() && config.OnehundredPercentBase == dstypes.PollConfigApproval_OnehundredPercentBaseCast {
+			data.PercInvalidvotes = data.TotalInvalidvotes.Div(onehundredPercentBase).Mul(decimal.NewFromInt(100)).Round(3).String()
+		}
+
 		data.EntitledUsers = result.EntitledUsers
 		data.EntitledUsersPresent = result.EntitledUsersPresent
 	case *dsmodels.PollConfigSelection:
@@ -173,6 +180,11 @@ func pollChartSlideHandler(ctx context.Context, req *projectionRequest) (map[str
 		data.TotalValidvotes = decimal.NewFromInt(int64(result.TotalBallots - result.Invalid))
 		if !onehundredPercentBase.IsZero() {
 			data.PercValidvotes = data.TotalValidvotes.Div(onehundredPercentBase).Mul(decimal.NewFromInt(100)).Round(3).String()
+		}
+
+		data.TotalInvalidvotes = decimal.NewFromInt(int64(result.Invalid))
+		if !onehundredPercentBase.IsZero() && config.OnehundredPercentBase == dstypes.PollConfigSelection_OnehundredPercentBaseCast {
+			data.PercInvalidvotes = data.TotalInvalidvotes.Div(onehundredPercentBase).Mul(decimal.NewFromInt(100)).Round(3).String()
 		}
 
 		data.EntitledUsers = result.EntitledUsers
