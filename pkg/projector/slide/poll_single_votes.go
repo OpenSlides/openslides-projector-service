@@ -177,9 +177,7 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 						}
 					}
 				}
-			}
 
-			if sortByResult {
 				slices.SortFunc(slideData.Options, func(a, b *pollSingleVotesSlideOption) int {
 					if a.Majority && !b.Majority {
 						return -1
@@ -187,6 +185,10 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 						return 1
 					}
 					return a.Weight - b.Weight
+				})
+			} else if sortByResult {
+				slices.SortFunc(slideData.Options, func(a, b *pollSingleVotesSlideOption) int {
+					return b.TotalYes.Compare(a.TotalYes)
 				})
 			}
 		}
