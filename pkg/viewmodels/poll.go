@@ -197,10 +197,6 @@ func (r *PollResultSelection) OneHundredPercentBase(config *dsmodels.PollConfigS
 			optionVotes = optionVotes.Add(r.Nota)
 		}
 		return optionVotes
-	case "valid":
-		optionVotes = optionVotes.Add(r.Empty)
-		optionVotes = optionVotes.Add(r.Nota)
-		return optionVotes
 	}
 
 	return genericOnehundredPercentBase(r, string(config.OnehundredPercentBase))
