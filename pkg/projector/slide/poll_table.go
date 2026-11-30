@@ -28,9 +28,10 @@ type pollSlideTableOption struct {
 }
 
 type pollSlideTableSum struct {
-	Name  string
-	Total decimal.Decimal
-	Perc  string
+	Name          string
+	GeneralOption bool
+	Total         decimal.Decimal
+	Perc          string
 }
 
 type pollSlideTable struct {
@@ -280,13 +281,15 @@ func pollSelectionTable(
 	if config.AllowNota {
 		if config.StrikeOut {
 			data.Sums = append(data.Sums, pollSlideTableSum{
-				Name:  req.Locale.Get("General approval"),
-				Total: result.Nota,
+				Name:          req.Locale.Get("General approval"),
+				GeneralOption: true,
+				Total:         result.Nota,
 			})
 		} else {
 			data.Sums = append(data.Sums, pollSlideTableSum{
-				Name:  req.Locale.Get("General rejection"),
-				Total: result.Nota,
+				Name:          req.Locale.Get("General rejection"),
+				GeneralOption: true,
+				Total:         result.Nota,
 			})
 		}
 
@@ -297,8 +300,9 @@ func pollSelectionTable(
 
 	if poll.AllowEmpty {
 		data.Sums = append(data.Sums, pollSlideTableSum{
-			Name:  req.Locale.Get("General abstain"),
-			Total: result.Empty,
+			Name:          req.Locale.Get("General abstain"),
+			GeneralOption: true,
+			Total:         result.Empty,
 		})
 
 		if displayGeneralPercent && !onehundredPercentBase.IsZero() {
