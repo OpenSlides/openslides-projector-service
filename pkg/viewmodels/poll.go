@@ -406,7 +406,7 @@ func (r *PollResultRatingApproval) OneHundredPercentBase(config *dsmodels.PollCo
 	switch config.OnehundredPercentBase {
 	case "yes_no":
 		return opt.Yes.Add(opt.No)
-	case "valid", "yes_no_abstain":
+	case "yes_no_abstain":
 		return opt.Yes.Add(opt.No).Add(opt.Abstain)
 	}
 
