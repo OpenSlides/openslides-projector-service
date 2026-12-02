@@ -6,12 +6,14 @@ import { OsIconContainer } from './components/icon-container.js';
 import { ProjectorCountdown } from './slide/projector_countdown.js';
 import { PdfViewer } from './components/pdf-viewer.js';
 import { QrCode } from './components/qr-code.js';
+import { ProjectorAssignmentCandidates } from './slide/projector_assignment.js';
 import { ProjectorMotionBlock } from './slide/projector_motion_block.js';
 import { ProjectorMotionAmendment, ProjectorMotionText, ProjectorMotionTitle } from './slide/projector_motion.js';
 import { ProjectorPollChart } from './slide/poll_chart.js';
 
 customElements.define('projector-countdown', ProjectorCountdown);
 customElements.define('projector-icon-container', OsIconContainer);
+customElements.define('projector-assignment-candidates', ProjectorAssignmentCandidates);
 customElements.define('projector-motion-amendment', ProjectorMotionAmendment);
 customElements.define('projector-motion-block', ProjectorMotionBlock);
 customElements.define('projector-motion-title', ProjectorMotionTitle);
