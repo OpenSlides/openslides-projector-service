@@ -131,7 +131,7 @@
             </tr>
           {{ end }}
           {{ range .Data.Sums }}
-            <tr class="sums">
+            <tr class="{{ if .GeneralOption }}user{{ else }}sums{{ end }}">
               <td></td>
               <td class="voting-option">
                 <span class="candidate-name">{{ .Name }}</span>

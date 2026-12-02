@@ -8,6 +8,7 @@ import (
 	"strconv"
 	"strings"
 
+	"github.com/OpenSlides/openslides-go/datastore/dsfetch"
 	"github.com/OpenSlides/openslides-go/datastore/dsmodels"
 	"github.com/OpenSlides/openslides-go/datastore/dstypes"
 	"github.com/OpenSlides/openslides-projector-service/pkg/viewmodels"
@@ -31,16 +32,17 @@ type pollSingleVotesSlideVoteEntryGroup struct {
 }
 
 type pollSingleVotesSlideData struct {
-	GlobalOptionInBase    bool
-	DisplayPercAbstain    bool
-	ShowValidVotesPercent bool
-	OnehundredPercentBase decimal.Decimal
-	TotalVotesvalid       decimal.Decimal
-	PercVotesvalid        decimal.Decimal
-	GlobalOption          *pollSingleVotesSlideOption
-	GlobalOptionMethods   map[string]bool
-	Options               []*pollSingleVotesSlideOption
-	GroupedVotes          []*pollSingleVotesSlideVoteEntryGroup
+	GlobalOptionInBase       bool
+	DisplayPercAbstain       bool
+	ShowValidVotesPercent    bool
+	ShowEntitledUsersPercent bool
+	OnehundredPercentBase    decimal.Decimal
+	TotalVotesvalid          decimal.Decimal
+	PercVotesvalid           decimal.Decimal
+	GlobalOption             *pollSingleVotesSlideOption
+	GlobalOptionMethods      map[string]bool
+	Options                  []*pollSingleVotesSlideOption
+	GroupedVotes             []*pollSingleVotesSlideVoteEntryGroup
 }
 
 type pollSingleVotesSlideOption struct {
@@ -69,6 +71,7 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 		return nil, fmt.Errorf("could not load poll id %w", err)
 	}
 
+	var pollConfigID dsfetch.Maybe[int]
 	var maxColumns int
 	var nameOrderString dstypes.Meeting_PollProjectionNameOrderFirst
 	var usersEnableVoteDelegations bool
@@ -77,12 +80,24 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 	req.Fetch.Meeting_PollProjectionNameOrderFirst(poll.MeetingID).Lazy(&nameOrderString)
 	req.Fetch.Meeting_UsersEnableVoteDelegations(poll.MeetingID).Lazy(&usersEnableVoteDelegations)
 	req.Fetch.Meeting_UsersForbidDelegatorToVote(poll.MeetingID).Lazy(&usersForbidDelegatorToVote)
+	if strings.HasPrefix(poll.ContentObjectID, "assignment") {
+		req.Fetch.Meeting_AssignmentPollConfigID(poll.MeetingID).Lazy(&pollConfigID)
+	} else if strings.HasPrefix(poll.ContentObjectID, "topic") {
+		req.Fetch.Meeting_TopicPollConfigID(poll.MeetingID).Lazy(&pollConfigID)
+	} else if strings.HasPrefix(poll.ContentObjectID, "motion") {
+		req.Fetch.Meeting_MotionPollConfigID(poll.MeetingID).Lazy(&pollConfigID)
+	}
 	if err := req.Fetch.Execute(ctx); err != nil {
 		return nil, fmt.Errorf("could not load meeting settings: %w", err)
 	}
 
 	var sortByResult bool
-	req.Fetch.MeetingPollSetting_SortResultByVotes(poll.MeetingID).Lazy(&sortByResult)
+	if configID, ok := pollConfigID.Value(); ok {
+		req.Fetch.MeetingPollSetting_SortResultByVotes(configID).Lazy(&sortByResult)
+		if err := req.Fetch.Execute(ctx); err != nil {
+			return nil, fmt.Errorf("could not load meeting poll settings: %w", err)
+		}
+	}
 
 	if nameOrderString == "" {
 		nameOrderString = dstypes.Meeting_PollProjectionNameOrderFirstLastName
@@ -162,9 +177,7 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 						}
 					}
 				}
-			}
 
-			if sortByResult {
 				slices.SortFunc(slideData.Options, func(a, b *pollSingleVotesSlideOption) int {
 					if a.Majority && !b.Majority {
 						return -1
@@ -172,6 +185,10 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 						return 1
 					}
 					return a.Weight - b.Weight
+				})
+			} else if sortByResult {
+				slices.SortFunc(slideData.Options, func(a, b *pollSingleVotesSlideOption) int {
+					return b.TotalYes.Compare(a.TotalYes)
 				})
 			}
 		}
@@ -236,25 +253,26 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 
 	_, isApproval := poll.Config.(*dsmodels.PollConfigApproval)
 	return map[string]any{
-		"_template":             "poll_single_vote",
-		"_fullHeight":           true,
-		"Data":                  slideData,
-		"GlobalOption":          slideData.GlobalOption,
-		"DisplayPercAbstain":    slideData.DisplayPercAbstain,
-		"GlobalOptionInBase":    slideData.GlobalOptionInBase,
-		"ShowValidVotesPercent": slideData.ShowValidVotesPercent,
-		"Title":                 poll.Title,
-		"LiveVoting":            poll.State == "started" && poll.LiveVotingEnabled,
-		"HasResults":            isPublished,
-		"HasMultiOptions":       len(poll.OptionList) > 1,
-		"Poll":                  poll,
-		"PollMethod":            pollMethod,
-		"GlobalPollMethod":      slideData.GlobalOptionMethods,
-		"SingleOption":          isApproval,
-		"NumVotes":              len(voteMap),
-		"NumNotVoted":           len(entitledUsers) - len(voteMap),
-		"NumEntitledUsers":      len(entitledUsers),
-		"MaxColumns":            maxColumns,
+		"_template":                "poll_single_vote",
+		"_fullHeight":              true,
+		"Data":                     slideData,
+		"GlobalOption":             slideData.GlobalOption,
+		"DisplayPercAbstain":       slideData.DisplayPercAbstain,
+		"GlobalOptionInBase":       slideData.GlobalOptionInBase,
+		"ShowValidVotesPercent":    slideData.ShowValidVotesPercent,
+		"ShowEntitledUsersPercent": slideData.ShowEntitledUsersPercent,
+		"Title":                    poll.Title,
+		"LiveVoting":               poll.State == "started" && poll.LiveVotingEnabled,
+		"HasResults":               isPublished,
+		"HasMultiOptions":          len(poll.OptionList) > 1,
+		"Poll":                     poll,
+		"PollMethod":               pollMethod,
+		"GlobalPollMethod":         slideData.GlobalOptionMethods,
+		"SingleOption":             isApproval,
+		"NumVotes":                 len(voteMap),
+		"NumNotVoted":              len(entitledUsers) - len(voteMap),
+		"NumEntitledUsers":         len(entitledUsers),
+		"MaxColumns":               maxColumns,
 	}, nil
 }
 
@@ -377,10 +395,12 @@ func pollSingleVotesResult(
 
 		data.OnehundredPercentBase = onehundredPercentBase
 		data.ShowValidVotesPercent = config.OnehundredPercentBase != dstypes.PollConfigApproval_OnehundredPercentBaseDisabled
+		data.ShowEntitledUsersPercent = config.OnehundredPercentBase == dstypes.PollConfigApproval_OnehundredPercentBaseEntitled
 		data.DisplayPercAbstain = config.OnehundredPercentBase == dstypes.PollConfigApproval_OnehundredPercentBaseCast ||
 			config.OnehundredPercentBase == dstypes.PollConfigApproval_OnehundredPercentBaseEntitled ||
 			config.OnehundredPercentBase == dstypes.PollConfigApproval_OnehundredPercentBaseEntitledPresent ||
-			config.OnehundredPercentBase == dstypes.PollConfigApproval_OnehundredPercentBaseValid
+			config.OnehundredPercentBase == dstypes.PollConfigApproval_OnehundredPercentBaseValid ||
+			config.OnehundredPercentBase == dstypes.PollConfigApproval_OnehundredPercentBaseYesNoAbstain
 
 		option := &pollSingleVotesSlideOption{
 			TotalYes:     result.Yes,

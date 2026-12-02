@@ -28,9 +28,10 @@ type pollSlideTableOption struct {
 }
 
 type pollSlideTableSum struct {
-	Name  string
-	Total decimal.Decimal
-	Perc  string
+	Name          string
+	GeneralOption bool
+	Total         decimal.Decimal
+	Perc          string
 }
 
 type pollSlideTable struct {
@@ -54,7 +55,7 @@ func pollTableSlideHandler(ctx context.Context, req *projectionRequest, template
 		config := poll.Config.(*dsmodels.PollConfigRatingApproval)
 		data, err = pollRatingApprovalTable(ctx, req, poll, *config)
 		if err != nil {
-			return nil, fmt.Errorf("could parse rating approval table: %w", err)
+			return nil, fmt.Errorf("could not parse rating approval table: %w", err)
 		}
 
 		templateData["Base"] = config.OnehundredPercentBase
@@ -68,7 +69,7 @@ func pollTableSlideHandler(ctx context.Context, req *projectionRequest, template
 		config := poll.Config.(*dsmodels.PollConfigRatingScore)
 		data, err = pollRatingScoreTable(ctx, req, poll, *config)
 		if err != nil {
-			return nil, fmt.Errorf("could parse rating approval table: %w", err)
+			return nil, fmt.Errorf("could not parse rating approval table: %w", err)
 		}
 
 		templateData["Base"] = config.OnehundredPercentBase
@@ -78,7 +79,7 @@ func pollTableSlideHandler(ctx context.Context, req *projectionRequest, template
 		config := poll.Config.(*dsmodels.PollConfigSelection)
 		data, err = pollSelectionTable(ctx, req, poll, *config)
 		if err != nil {
-			return nil, fmt.Errorf("could parse rating approval table: %w", err)
+			return nil, fmt.Errorf("could not parse rating approval table: %w", err)
 		}
 
 		templateData["Base"] = config.OnehundredPercentBase
@@ -185,7 +186,7 @@ func pollRatingApprovalTable(
 	data.Sums = append(data.Sums, pollTableSums(
 		req.Locale,
 		&result,
-		poll.Visibility == "manually" || config.OnehundredPercentBase == dstypes.PollConfigRatingApproval_OnehundredPercentBaseCast,
+		config.OnehundredPercentBase == dstypes.PollConfigRatingApproval_OnehundredPercentBaseCast,
 		onehundredPercentBase)...,
 	)
 
@@ -280,13 +281,15 @@ func pollSelectionTable(
 	if config.AllowNota {
 		if config.StrikeOut {
 			data.Sums = append(data.Sums, pollSlideTableSum{
-				Name:  req.Locale.Get("General approval"),
-				Total: result.Nota,
+				Name:          req.Locale.Get("General approval"),
+				GeneralOption: true,
+				Total:         result.Nota,
 			})
 		} else {
 			data.Sums = append(data.Sums, pollSlideTableSum{
-				Name:  req.Locale.Get("General rejection"),
-				Total: result.Nota,
+				Name:          req.Locale.Get("General rejection"),
+				GeneralOption: true,
+				Total:         result.Nota,
 			})
 		}
 
@@ -297,8 +300,9 @@ func pollSelectionTable(
 
 	if poll.AllowEmpty {
 		data.Sums = append(data.Sums, pollSlideTableSum{
-			Name:  req.Locale.Get("General abstain"),
-			Total: result.Empty,
+			Name:          req.Locale.Get("General abstain"),
+			GeneralOption: true,
+			Total:         result.Empty,
 		})
 
 		if displayGeneralPercent && !onehundredPercentBase.IsZero() {
@@ -325,7 +329,7 @@ func pollSelectionTable(
 			Total: invalid,
 		})
 
-		if !onehundredPercentBase.IsZero() {
+		if !onehundredPercentBase.IsZero() && config.OnehundredPercentBase == dstypes.PollConfigSelection_OnehundredPercentBaseCast {
 			data.Sums[len(data.Sums)-1].Perc = invalid.DivRound(onehundredPercentBase, 5).Mul(decimal.NewFromInt(100)).String()
 		}
 	}
@@ -376,17 +380,19 @@ func pollTableSums(locale *i18n.ProjectorLocale, result viewmodels.PollResult, s
 		})
 	}
 
-	if result.VotesCast() > 0 && showCast {
+	if result.VotesInvalid() > 0 || showCast {
 		sums = append(sums, pollSlideTableSum{
 			Name:  locale.Get("Total votes cast"),
 			Total: decimal.NewFromInt(result.VotesCast()),
 		})
 	}
 
-	if !base.IsZero() {
+	if !base.IsZero() && showCast {
 		for i, amount := range sums {
 			sums[i].Perc = amount.Total.DivRound(base, 5).Mul(decimal.NewFromInt(100)).String()
 		}
+	} else if !base.IsZero() {
+		sums[0].Perc = sums[0].Total.DivRound(base, 5).Mul(decimal.NewFromInt(100)).String()
 	}
 
 	return sums

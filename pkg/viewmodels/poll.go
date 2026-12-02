@@ -36,6 +36,7 @@ type PollResultApproval struct {
 	Yes                  decimal.Decimal `json:"yes"`
 	No                   decimal.Decimal `json:"no"`
 	Abstain              decimal.Decimal `json:"abstain"`
+	Valid                *int            `json:"valid,omitempty"`
 	Invalid              int             `json:"invalid"`
 	TotalBallots         int             `json:"total_ballots"`
 	EntitledUsers        int             `json:"entitled_users"`
@@ -47,6 +48,10 @@ func (r *PollResultApproval) VotesInvalid() int64 {
 }
 
 func (r *PollResultApproval) VotesValid() int64 {
+	if r.Valid != nil {
+		return int64(*r.Valid)
+	}
+
 	return int64(r.TotalBallots - r.Invalid)
 }
 
@@ -92,6 +97,7 @@ type PollResultSelection struct {
 	Nota                 decimal.Decimal            `json:"nota"`
 	Abstain              decimal.Decimal            `json:"abstain"`
 	Empty                decimal.Decimal            `json:"empty"`
+	Valid                *int                       `json:"valid,omitempty"`
 	Invalid              int                        `json:"invalid"`
 	TotalBallots         int                        `json:"total_ballots"`
 	EntitledUsers        int                        `json:"entitled_users"`
@@ -114,6 +120,7 @@ func (p *PollResultSelection) UnmarshalJSON(data []byte) error {
 
 	delete(raw, "nota")
 	delete(raw, "abstain")
+	delete(raw, "valid")
 	delete(raw, "invalid")
 	delete(raw, "total_ballots")
 	delete(raw, "entitled_users")
@@ -137,6 +144,10 @@ func (r *PollResultSelection) VotesInvalid() int64 {
 }
 
 func (r *PollResultSelection) VotesValid() int64 {
+	if r.Valid != nil {
+		return int64(*r.Valid)
+	}
+
 	return int64(r.TotalBallots - r.Invalid)
 }
 
@@ -186,10 +197,6 @@ func (r *PollResultSelection) OneHundredPercentBase(config *dsmodels.PollConfigS
 			optionVotes = optionVotes.Add(r.Nota)
 		}
 		return optionVotes
-	case "valid":
-		optionVotes = optionVotes.Add(r.Empty)
-		optionVotes = optionVotes.Add(r.Nota)
-		return optionVotes
 	}
 
 	return genericOnehundredPercentBase(r, string(config.OnehundredPercentBase))
@@ -198,6 +205,7 @@ func (r *PollResultSelection) OneHundredPercentBase(config *dsmodels.PollConfigS
 type PollResultRatingScore struct {
 	Options              map[string]decimal.Decimal `json:",inline"`
 	Abstain              decimal.Decimal            `json:"abstain"`
+	Valid                *int                       `json:"valid,omitempty"`
 	Invalid              int                        `json:"invalid"`
 	Empty                int                        `json:"empty"`
 	TotalBallots         int                        `json:"total_ballots"`
@@ -220,6 +228,7 @@ func (p *PollResultRatingScore) UnmarshalJSON(data []byte) error {
 	}
 
 	delete(raw, "abstain")
+	delete(raw, "valid")
 	delete(raw, "invalid")
 	delete(raw, "total_ballots")
 	delete(raw, "entitled_users")
@@ -243,6 +252,10 @@ func (r *PollResultRatingScore) VotesInvalid() int64 {
 }
 
 func (r *PollResultRatingScore) VotesValid() int64 {
+	if r.Valid != nil {
+		return int64(*r.Valid)
+	}
+
 	return int64(r.TotalBallots - r.Invalid)
 }
 
@@ -297,6 +310,7 @@ type PollResultRatingApprovalOption struct {
 type PollResultRatingApproval struct {
 	Options              map[string]PollResultRatingApprovalOption `json:",inline"`
 	Abstain              decimal.Decimal                           `json:"abstain"`
+	Valid                *int                                      `json:"valid,omitempty"`
 	Invalid              int                                       `json:"invalid"`
 	Empty                int                                       `json:"empty"`
 	TotalBallots         int                                       `json:"total_ballots"`
@@ -319,6 +333,7 @@ func (p *PollResultRatingApproval) UnmarshalJSON(data []byte) error {
 	}
 
 	delete(raw, "abstain")
+	delete(raw, "valid")
 	delete(raw, "invalid")
 	delete(raw, "total_ballots")
 	delete(raw, "entitled_users")
@@ -342,6 +357,10 @@ func (r *PollResultRatingApproval) VotesInvalid() int64 {
 }
 
 func (r *PollResultRatingApproval) VotesValid() int64 {
+	if r.Valid != nil {
+		return int64(*r.Valid)
+	}
+
 	return int64(r.TotalBallots - r.Invalid)
 }
 
@@ -387,7 +406,7 @@ func (r *PollResultRatingApproval) OneHundredPercentBase(config *dsmodels.PollCo
 	switch config.OnehundredPercentBase {
 	case "yes_no":
 		return opt.Yes.Add(opt.No)
-	case "valid", "yes_no_abstain":
+	case "yes_no_abstain":
 		return opt.Yes.Add(opt.No).Add(opt.Abstain)
 	}
 
