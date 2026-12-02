@@ -1,6 +1,6 @@
 <link rel="stylesheet" type="text/css" href="/system/projector/static/slide/projector_assignment.css" />
 
-<div class="content font-scale">
+<div class="content full-height font-scale assignment-slide">
   <div class="assignment-container">
     <div class="slidetitle">
       <h1>
@@ -25,14 +25,18 @@
       {{ end }}
     {{ end }}
 
-    {{ if .Assignment.NumberPollCandidates }}
-      <ol>
-        {{ template "candidates" .Candidates }}
-      </ol>
-    {{ else }}
-      <ul>
-        {{ template "candidates" .Candidates }}
-      </ul>
-    {{ end }}
+    <projector-assignment-candidates>
+      <div class="assignment-candidates-grid-container" style="--max-columns: {{ .MaxColumns }};">
+        {{ if .Assignment.NumberPollCandidates }}
+          <ol>
+            {{ template "candidates" .Candidates }}
+          </ol>
+        {{ else }}
+          <ul>
+            {{ template "candidates" .Candidates }}
+          </ul>
+        {{ end }}
+      </div>
+    </projector-assignment-candidates>
   </div>
 </div>
