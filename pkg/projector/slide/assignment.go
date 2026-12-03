@@ -16,12 +16,12 @@ func AssignmentSlideHandler(ctx context.Context, req *projectionRequest) (map[st
 		return nil, fmt.Errorf("could not load assignment id %w", err)
 	}
 
-//  Uncomment this when the corresponding meeting setting is implemented
-// 	var maxColumns int
-// 	req.Fetch.Meeting_AssignmentSlideColumns(block.MeetingID).Lazy(&maxColumns)
-// 	if err := req.Fetch.Execute(ctx); err != nil {
-// 		return nil, fmt.Errorf("could not load meeting settings: %w", err)
-// 	}
+    //  Uncomment this when the corresponding meeting setting is implemented
+    // 	var maxColumns int
+    // 	req.Fetch.Meeting_AssignmentSlideColumns(block.MeetingID).Lazy(&maxColumns)
+    // 	if err := req.Fetch.Execute(ctx); err != nil {
+    // 		return nil, fmt.Errorf("could not load meeting settings: %w", err)
+    // 	}
 
 	candidates := []viewmodels.WeightedListEntry{}
 	for _, candidate := range assignment.CandidateList {
