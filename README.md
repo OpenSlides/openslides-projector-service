@@ -9,6 +9,7 @@ All configuration is done via environment variables. Every variable is optional 
 | `BIND`                          | `:9051`                                              | Address and port the HTTP server listens on.                                                                                                             |
 | `OPENSLIDES_DEVELOPMENT`        | `false`                                              | Enable development mode. Pretty prints logs and falls back to the password `openslides` if the Postgres password secret file can not be read.            |
 | `OPENSLIDES_PUBLIC_ACCESS_ONLY` | `false`                                              | Only use publicly accessible data. Live vote data from the vote service is not loaded.                                                                   |
+| `OPENSLIDES_LOG_LEVEL`          | `info` (production), `trace` (development)           | Log level. One of `trace`, `debug`, `info`, `warn`, `error`, `fatal`, `panic`.                                                                           |
 | `METRIC_INTERVAL`               | `5m`                                                 | Interval in which projector metrics are collected. Go duration format (e.g. `5m`, `30s`).                                                                |
 | `RESTRICTER_URL`                | `http://autoupdate:9012/internal/autoupdate`         | URL of the resticter service used to check restricted (protected) collections.                                                                           |
 | `DATABASE_HOST`                 | `localhost`                                          | Postgres host.                                                                                                                                           |
@@ -21,7 +22,7 @@ All configuration is done via environment variables. Every variable is optional 
 
 ## Metrics
 
-The service logs metrics as a JSON blob in the `metric` field of a log message (see the [uniform logging schema](https://github.com/OpenSlides/openslides-projector-service/issues/243)).
+The service logs metrics as a JSON blob in the `metric` field of a log message.
 The interval is configured with `METRIC_INTERVAL` (default `5m`).
 
 Example log line:

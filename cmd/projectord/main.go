@@ -10,7 +10,6 @@ import (
 	"time"
 
 	"github.com/caarlos0/env/v6"
-	"github.com/rs/zerolog"
 	"github.com/rs/zerolog/log"
 
 	"github.com/OpenSlides/openslides-go/datastore"
@@ -44,10 +43,6 @@ func main() {
 	err := env.Parse(&cfg)
 	if err != nil {
 		log.Err(err).Msg("parsing config")
-	}
-
-	if cfg.Development {
-		log.Logger = log.Output(zerolog.ConsoleWriter{Out: os.Stderr})
 	}
 
 	if err := run(cfg, lookup); err != nil {
