@@ -226,9 +226,9 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 		case "yes":
 			voteEntryGroupsMap[structureLevel.ID].TotalYes = voteEntryGroupsMap[structureLevel.ID].TotalYes.Add(weight)
 		case "no":
-			voteEntryGroupsMap[structureLevel.ID].TotalNo = voteEntryGroupsMap[structureLevel.ID].TotalYes.Add(weight)
+			voteEntryGroupsMap[structureLevel.ID].TotalNo = voteEntryGroupsMap[structureLevel.ID].TotalNo.Add(weight)
 		case "abstain":
-			voteEntryGroupsMap[structureLevel.ID].TotalAbstain = voteEntryGroupsMap[structureLevel.ID].TotalYes.Add(weight)
+			voteEntryGroupsMap[structureLevel.ID].TotalAbstain = voteEntryGroupsMap[structureLevel.ID].TotalAbstain.Add(weight)
 		}
 		voteEntryGroupsMap[structureLevel.ID].Votes = append(
 			voteEntryGroupsMap[structureLevel.ID].Votes,
