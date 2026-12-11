@@ -134,20 +134,22 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 		if config, ok := poll.Config.(*dsmodels.PollConfigSelection); ok {
 			qualifiedMajority := decimal.Decimal{}
 			strictGreater := false
-			switch config.RequiredMajority {
-			case dstypes.RequiredMajoritySelectionSimpleMajority:
-				maxVotes := decimal.Decimal{}
-				for _, pollOption := range slideData.Options {
-					if maxVotes.LessThan(pollOption.TotalYes) {
-						maxVotes = pollOption.TotalYes
+			if !slideData.OnehundredPercentBase.IsZero() {
+				switch config.RequiredMajority {
+				case dstypes.RequiredMajoritySelectionSimpleMajority:
+					maxVotes := decimal.Decimal{}
+					for _, pollOption := range slideData.Options {
+						if maxVotes.LessThan(pollOption.TotalYes) {
+							maxVotes = pollOption.TotalYes
+						}
 					}
+					qualifiedMajority = maxVotes
+				case dstypes.RequiredMajoritySelectionAbsoluteMajority:
+					strictGreater = true
+					qualifiedMajority = slideData.OnehundredPercentBase.Div(decimal.NewFromInt(2))
+				case dstypes.RequiredMajoritySelectionTwoThirdMajority:
+					qualifiedMajority = slideData.OnehundredPercentBase.Mul(decimal.NewFromInt(2)).Div(decimal.NewFromInt(3))
 				}
-				qualifiedMajority = maxVotes
-			case dstypes.RequiredMajoritySelectionAbsoluteMajority:
-				strictGreater = true
-				qualifiedMajority = slideData.OnehundredPercentBase.Div(decimal.NewFromInt(2))
-			case dstypes.RequiredMajoritySelectionTwoThirdMajority:
-				qualifiedMajority = slideData.OnehundredPercentBase.Mul(decimal.NewFromInt(2)).Div(decimal.NewFromInt(3))
 			}
 
 			if !qualifiedMajority.IsZero() {

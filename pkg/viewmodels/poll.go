@@ -166,6 +166,11 @@ func (r *PollResultSelection) VotesEntitledUsersPresent() int64 {
 func (r *PollResultSelection) RequiredMajority(config *dsmodels.PollConfigSelection) (decimal.Decimal, bool) {
 	qualifiedMajority := decimal.Decimal{}
 	strictGreater := false
+	oneHundredPercentBase := r.OneHundredPercentBase(config)
+	if oneHundredPercentBase.IsZero() {
+		return qualifiedMajority, strictGreater
+	}
+
 	switch config.RequiredMajority {
 	case dstypes.RequiredMajoritySelectionSimpleMajority:
 		maxVotes := decimal.Decimal{}
@@ -177,9 +182,9 @@ func (r *PollResultSelection) RequiredMajority(config *dsmodels.PollConfigSelect
 		qualifiedMajority = maxVotes
 	case dstypes.RequiredMajoritySelectionAbsoluteMajority:
 		strictGreater = true
-		qualifiedMajority = r.OneHundredPercentBase(config).Div(decimal.NewFromInt(2))
+		qualifiedMajority = oneHundredPercentBase.Div(decimal.NewFromInt(2))
 	case dstypes.RequiredMajoritySelectionTwoThirdMajority:
-		qualifiedMajority = r.OneHundredPercentBase(config).Mul(decimal.NewFromInt(2)).Div(decimal.NewFromInt(3))
+		qualifiedMajority = oneHundredPercentBase.Mul(decimal.NewFromInt(2)).Div(decimal.NewFromInt(3))
 	}
 
 	return qualifiedMajority, strictGreater
