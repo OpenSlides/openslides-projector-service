@@ -134,20 +134,22 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 		if config, ok := poll.Config.(*dsmodels.PollConfigSelection); ok {
 			qualifiedMajority := decimal.Decimal{}
 			strictGreater := false
-			switch config.RequiredMajority {
-			case dstypes.RequiredMajoritySelectionSimpleMajority:
-				maxVotes := decimal.Decimal{}
-				for _, pollOption := range slideData.Options {
-					if maxVotes.LessThan(pollOption.TotalYes) {
-						maxVotes = pollOption.TotalYes
+			if !slideData.OnehundredPercentBase.IsZero() {
+				switch config.RequiredMajority {
+				case dstypes.RequiredMajoritySelectionSimpleMajority:
+					maxVotes := decimal.Decimal{}
+					for _, pollOption := range slideData.Options {
+						if maxVotes.LessThan(pollOption.TotalYes) {
+							maxVotes = pollOption.TotalYes
+						}
 					}
+					qualifiedMajority = maxVotes
+				case dstypes.RequiredMajoritySelectionAbsoluteMajority:
+					strictGreater = true
+					qualifiedMajority = slideData.OnehundredPercentBase.Div(decimal.NewFromInt(2))
+				case dstypes.RequiredMajoritySelectionTwoThirdMajority:
+					qualifiedMajority = slideData.OnehundredPercentBase.Mul(decimal.NewFromInt(2)).Div(decimal.NewFromInt(3))
 				}
-				qualifiedMajority = maxVotes
-			case dstypes.RequiredMajoritySelectionAbsoluteMajority:
-				strictGreater = true
-				qualifiedMajority = slideData.OnehundredPercentBase.Div(decimal.NewFromInt(2))
-			case dstypes.RequiredMajoritySelectionTwoThirdMajority:
-				qualifiedMajority = slideData.OnehundredPercentBase.Mul(decimal.NewFromInt(2)).Div(decimal.NewFromInt(3))
 			}
 
 			if !qualifiedMajority.IsZero() {
@@ -226,9 +228,9 @@ func pollSingleVotesSlideHandler(ctx context.Context, req *projectionRequest) (m
 		case "yes":
 			voteEntryGroupsMap[structureLevel.ID].TotalYes = voteEntryGroupsMap[structureLevel.ID].TotalYes.Add(weight)
 		case "no":
-			voteEntryGroupsMap[structureLevel.ID].TotalNo = voteEntryGroupsMap[structureLevel.ID].TotalYes.Add(weight)
+			voteEntryGroupsMap[structureLevel.ID].TotalNo = voteEntryGroupsMap[structureLevel.ID].TotalNo.Add(weight)
 		case "abstain":
-			voteEntryGroupsMap[structureLevel.ID].TotalAbstain = voteEntryGroupsMap[structureLevel.ID].TotalYes.Add(weight)
+			voteEntryGroupsMap[structureLevel.ID].TotalAbstain = voteEntryGroupsMap[structureLevel.ID].TotalAbstain.Add(weight)
 		}
 		voteEntryGroupsMap[structureLevel.ID].Votes = append(
 			voteEntryGroupsMap[structureLevel.ID].Votes,

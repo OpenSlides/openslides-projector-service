@@ -67,6 +67,14 @@ func pollChartSlideHandler(ctx context.Context, req *projectionRequest) (map[str
 			return nil, fmt.Errorf("parse approval poll result %w", err)
 		}
 
+		if len(poll.OptionList) == 1 {
+			optionLabel, err := viewmodels.Option_OptionLabel(ctx, req.Fetch, req.Locale, &poll.OptionList[0])
+			if err != nil {
+				return nil, fmt.Errorf("parsing option label: %w", err)
+			}
+			data.ResultTitle = optionLabel
+		}
+
 		config := poll.Config.(*dsmodels.PollConfigApproval)
 		data.Options = append(data.Options, pollSlideProjectionOptionData{
 			Type:        'Y',
