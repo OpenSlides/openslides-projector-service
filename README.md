@@ -1,6 +1,44 @@
 # OpenSlides Projector Service
 
-WIP
+## Environment variables
+
+All configuration is done via environment variables. Every variable is optional and has a default value, so the service can be started without any configuration in a development setup.
+
+| Variable                        | Default                                              | Description                                                                                                                                              |
+| ------------------------------- | ---------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `BIND`                          | `:9051`                                              | Address and port the HTTP server listens on.                                                                                                             |
+| `OPENSLIDES_DEVELOPMENT`        | `false`                                              | Enable development mode. Pretty prints logs and falls back to the password `openslides` if the Postgres password secret file can not be read.            |
+| `OPENSLIDES_PUBLIC_ACCESS_ONLY` | `false`                                              | Only use publicly accessible data. Live vote data from the vote service is not loaded.                                                                   |
+| `OPENSLIDES_LOG_LEVEL`          | `info` (production), `trace` (development)           | Log level. One of `trace`, `debug`, `info`, `warn`, `error`, `fatal`, `panic`.                                                                           |
+| `METRIC_INTERVAL`               | `5m`                                                 | Interval in which projector metrics are collected. Go duration format (e.g. `5m`, `30s`).                                                                |
+| `RESTRICTER_URL`                | `http://autoupdate:9012/internal/autoupdate`         | URL of the resticter service used to check restricted (protected) collections.                                                                           |
+| `DATABASE_HOST`                 | `localhost`                                          | Postgres host.                                                                                                                                           |
+| `DATABASE_PORT`                 | `5432`                                               | Postgres port.                                                                                                                                           |
+| `DATABASE_NAME`                 | `openslides`                                         | Postgres database name.                                                                                                                                  |
+| `DATABASE_USER`                 | `openslides`                                         | Postgres user.                                                                                                                                           |
+| `DATABASE_PASSWORD_FILE`        | `/run/secrets/postgres_password`                     | Path to a file containing the Postgres password.                                                                                                         |
+| `MESSAGE_BUS_HOST`              | `localhost`                                          | Host of the Redis message bus server.                                                                                                                    |
+| `MESSAGE_BUS_PORT`              | `6379`                                               | Port of the Redis message bus server.                                                                                                                    |
+
+## Metrics
+
+The service logs metrics as a JSON blob in the `metric` field of a log message.
+The interval is configured with `METRIC_INTERVAL` (default `5m`).
+
+Example log line:
+
+```json
+{"time":"2026-01-15T12:30:19.999Z","level":"info","metric":{"projectors":2,"renderedProjections":3,"subscribers":4,"dbListeners":1}}
+```
+
+The following metrics are logged:
+
+| Metric                | Description                                                                             |
+| --------------------- | --------------------------------------------------------------------------------------- |
+| `projectors`          | Number of projectors managed by the projector pool.                                     |
+| `renderedProjections` | Total number of rendered projections across all projectors.                             |
+| `subscribers`         | Number of active subscribers (SSE connections) listening for projector content updates. |
+| `dbListeners`         | Number of active datastore change listeners registered on the database.                 |
 
 ## Slides
 
