@@ -5,6 +5,8 @@ github.com/OpenSlides/openslides-go v0.0.0-20261130120703-ae10bb9c3b78 h1:EHrB4t
 github.com/OpenSlides/openslides-go v0.0.0-20261130120703-ae10bb9c3b78/go.mod h1:CXvs8XVq485RUauMKoM231HYSvik831n69+UrRu41+M=
 github.com/OpenSlides/openslides-go v0.0.0-20261207091118-99e0a9a8a6e8 h1:sliBa2drQi2BhwyhcW25yRlTUqu7InxcQmu/TLjtkSI=
 github.com/OpenSlides/openslides-go v0.0.0-20261207091118-99e0a9a8a6e8/go.mod h1:IxDgCmzhbuZRUGPdHP/Lm8Imtu5oyxkOeg2q7+PiFZQ=
+github.com/OpenSlides/openslides-go v0.0.0-20261211143702-032bf84abcfb h1:011WlrNAWUNKNVkh8wyK+wNo8Ru4nSOtVsEdXghmr+w=
+github.com/OpenSlides/openslides-go v0.0.0-20261211143702-032bf84abcfb/go.mod h1:jwFsKuEcSd/I+Hhtt0EZcyvP8B0qtpw8uMwWwjYE1Sg=
 github.com/caarlos0/env/v6 v6.10.1 h1:t1mPSxNpei6M5yAeu1qtRdPAK29Nbcf/n3G7x+b3/II=
 github.com/caarlos0/env/v6 v6.10.1/go.mod h1:hvp/ryKXKipEkcuYjs9mI4bBCg+UI0Yhgm5Zu0ddvwc=
 github.com/cenkalti/backoff/v5 v5.0.3 h1:ZN+IMa753KfX5hd8vVaMixjnqRZ3y8CuJKRKj1xcsSM=
