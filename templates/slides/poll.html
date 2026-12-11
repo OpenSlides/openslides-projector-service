@@ -3,6 +3,14 @@
   <link rel="stylesheet" type="text/css" href="/system/projector/static/slide/poll_table.css" />
 {{ end }}
 
+{{ define "specialVoteValue" }}
+  {{ if eq .IntPart -1 }}
+    {{ Loc.Get "majority" }}
+  {{ else if eq .IntPart -2 }}
+    {{ Loc.Get "undocumented" }}
+  {{ end }}
+{{ end }}
+
 
 <div class="content scroll-inner font-scale">
   <div class="slidetitle">
@@ -16,11 +24,24 @@
   {{ else if .Data }}
     <div>
       <table class="poll-result-table">
+        <col width="1" />
+        <col />
+        <col width="1" />
+        <col width="1" />
+        <col width="1" />
+        <col width="1" />
+        <col width="1" />
+        <col width="1" />
+        <col width="1" />
         <thead>
           <tr>
-            <th colspan="2"></th>
+            <th colspan="3"></th>
             {{ if .Methods.Yes }}
-              <th colspan="2" class="result yes">{{ Loc.Get "Yes" }}</th>
+              {{ if .Methods.No }}
+                <th colspan="2" class="result yes">{{ Loc.Get "Yes" }}</th>
+              {{ else }}
+                <th colspan="2" class="result yes">{{ Loc.Get "Votes" }}</th>
+              {{ end }}
             {{ end }}
             {{ if .Methods.No }}
               {{ if .Methods.Yes }}
@@ -37,7 +58,7 @@
         <tbody>
           {{ range $i, $o := .Data.Options }}
             <tr class="user">
-              <td>
+              <td class="num">
                 <span>{{ RenderIndex $i }}.</span>
               </td>
               <td class="voting-option">
@@ -45,9 +66,14 @@
                   <span class="candidate-name">{{ .Name }}</span>
                 </div>
               </td>
+              <td class="majority yes">
+                {{ if $o.Majority }}
+                  <span class="material-icons">check</span>
+                {{ end }}
+              </td>
               {{ if $.Methods.Yes }}
                 {{ if $o.TotalYes.IsNegative }}
-                  <td colspan="2" class="result yes">majority</td>
+                  <td colspan="2" class="result yes">{{ template "specialVoteValue" $o.TotalYes }}</td>
                 {{ else }}
                   <td class="result yes">
                     {{ if ne $.Base "disabled" }}
@@ -62,7 +88,7 @@
               {{ if $.Methods.No }}
                 {{ if $.Methods.Yes }}
                   {{ if $o.TotalNo.IsNegative }}
-                    <td colspan="2" class="result no">majority</td>
+                    <td colspan="2" class="result no">{{ template "specialVoteValue" $o.TotalNo }}</td>
                   {{ else }}
                     <td class="result no">
                       {{ if ne $.Base "disabled" }}
@@ -75,7 +101,7 @@
                   {{ end }}
                 {{ else }}
                   {{ if $o.TotalYes.IsNegative }}
-                    <td colspan="2" class="result yes">majority</td>
+                    <td colspan="2" class="result yes">{{ template "specialVoteValue" $o.TotalYes }}</td>
                   {{ else }}
                     <td class="result yes">
                       {{ if ne $.Base "disabled" }}
@@ -90,7 +116,7 @@
               {{ end }}
               {{ if $.Methods.Abstain }}
                 {{ if $o.TotalAbstain.IsNegative }}
-                  <td colspan="2" class="result abstain">majority</td>
+                  <td colspan="2" class="result abstain">{{ template "specialVoteValue" $o.TotalNo }}</td>
                 {{ else }}
                   <td class="result abstain">
                     {{ if and $.Data.DisplayPercAbstain (ne $.Base "disabled") }}
@@ -105,11 +131,12 @@
             </tr>
           {{ end }}
           {{ range .Data.Sums }}
-            <tr class="sums">
+            <tr class="{{ if .GeneralOption }}user{{ else }}sums{{ end }}">
               <td></td>
               <td class="voting-option">
                 <span class="candidate-name">{{ .Name }}</span>
               </td>
+              <td></td>
               <td class="result">
                 {{ if .Perc }}
                   <span>({{ .Perc }} %)</span>

@@ -1,6 +1,17 @@
 <link rel="stylesheet" type="text/css" href="/system/projector/static/slide/poll_common.css" />
 <link rel="stylesheet" type="text/css" href="/system/projector/static/slide/poll_chart.css" />
 
+{{ define "votesValue" }}
+  {{ if eq .IntPart -1 }}
+    {{ Loc.Get "majority" }}
+  {{ else if eq .IntPart -2 }}
+    {{ Loc.Get "undocumented" }}
+  {{ else }}
+    {{ . }}
+  {{ end }}
+{{ end }}
+
+
 <div class="content scroll-inner">
   <div class="slidetitle">
     <h1>
@@ -11,7 +22,7 @@
   {{ if .Data.ResultTitle }}
     <h3 class="result-title">{{ .Data.ResultTitle }}</h3>
   {{ end }}
-  {{ if eq .Poll.State "published" }}
+  {{ if .Poll.Published }}
     <div class="transform-scale">
       <div class="result-wrapper extra-grid-slide">
         <div>
@@ -30,7 +41,7 @@
                   </td>
                   <td style="min-width: 80px">
                     <div class="result-cell-definition">
-                      {{ $o.TotalVotes }}
+                      {{ template "votesValue" $o.TotalVotes }}
                     </div>
                   </td>
                   <td>
@@ -40,13 +51,46 @@
                   </td>
                 </tr>
               {{ end }}
-              <tr class="valid-votes-row">
-                <td>{{ Loc.Get "Valid votes" }}</td>
-                <td class="result-cell-definition">{{ .Data.TotalValidvotes }}</td>
-                {{ if .Data.PercValidvotes }}
-                  <td class="result-cell-definition">{{ .Data.PercValidvotes }} %</td>
-                {{ end }}
-              </tr>
+              {{ if or (ne .Poll.Config.OnehundredPercentBase "cast") (not .Data.TotalInvalidvotes.IsZero) }}
+                <tr class="valid-votes-row">
+                  <td>{{ Loc.Get "Valid votes" }}</td>
+                  <td class="result-cell-definition">{{ template "votesValue" .Data.TotalValidvotes }}</td>
+                  {{ if .Data.PercValidvotes }}
+                    <td class="result-cell-definition">{{ .Data.PercValidvotes }} %</td>
+                  {{ end }}
+                </tr>
+              {{ end }}
+              {{ if not .Data.TotalInvalidvotes.IsZero }}
+                <tr class="invalid-votes-row">
+                  <td>{{ Loc.Get "Invalid votes" }}</td>
+                  <td class="result-cell-definition">{{ template "votesValue" .Data.TotalInvalidvotes }}</td>
+                  {{ if .Data.PercInvalidvotes }}
+                    <td class="result-cell-definition">{{ .Data.PercInvalidvotes }} %</td>
+                  {{ end }}
+                </tr>
+              {{ end }}
+              {{ if eq .Poll.Config.OnehundredPercentBase "entitled" }}
+                <tr>
+                  <td>{{ Loc.Get "Entitled users" }}</td>
+                  <td class="result-cell-definition">{{ .Data.EntitledUsers }}</td>
+                  <td class="result-cell-definition">100 %</td>
+                </tr>
+              {{ else if eq .Poll.Config.OnehundredPercentBase "entitled_present" }}
+                <tr>
+                  <td>{{ Loc.Get "Present entitled users" }}</td>
+                  <td class="result-cell-definition">{{ .Data.EntitledUsersPresent }}</td>
+                  <td class="result-cell-definition">100 %</td>
+                </tr>
+              {{ end }}
+              {{ if or (eq .Poll.Config.OnehundredPercentBase "cast") (not .Data.TotalInvalidvotes.IsZero) }}
+                <tr class="valid-votes-row">
+                  <td>{{ Loc.Get "Casted ballots" }}</td>
+                  <td class="result-cell-definition">{{ template "votesValue" .Data.TotalValidvotes }}</td>
+                  {{ if eq .Poll.Config.OnehundredPercentBase "cast" }}
+                    <td class="result-cell-definition">100 %</td>
+                  {{ end }}
+                </tr>
+              {{ end }}
             </tbody>
           </table>
         </div>
@@ -56,6 +100,11 @@
             <projector-poll-chart class="poll-chart-canvas-style">
               {{ .Data.ChartData }}
             </projector-poll-chart>
+            {{ if .Data.ChartIcon }}
+              <div class="chart-icon {{ .Data.ChartIconClass }}">
+                <span class="material-icons">{{ .Data.ChartIcon }}</span>
+              </div>
+            {{ end }}
           </div>
         {{ end }}
       </div>
