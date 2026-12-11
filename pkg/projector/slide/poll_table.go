@@ -276,8 +276,15 @@ func pollSelectionTable(
 		data.Options = append(data.Options, optData)
 	}
 
-	displayGeneralPercent := config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseDisabled &&
-		config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoGeneral
+	displayNotaPercent := config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseDisabled &&
+		config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoGeneral &&
+		config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoNota
+	displayEmptyPercent := config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseDisabled &&
+		config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoGeneral &&
+		config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoEmpty
+	displayValidPercent := config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoGeneral &&
+		config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoNota &&
+		config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoEmpty
 	if config.AllowNota {
 		if config.StrikeOut {
 			data.Sums = append(data.Sums, pollSlideTableSum{
@@ -293,7 +300,7 @@ func pollSelectionTable(
 			})
 		}
 
-		if displayGeneralPercent && !onehundredPercentBase.IsZero() {
+		if displayNotaPercent && !onehundredPercentBase.IsZero() {
 			data.Sums[len(data.Sums)-1].Perc = result.Nota.DivRound(onehundredPercentBase, 5).Mul(decimal.NewFromInt(100)).String()
 		}
 	}
@@ -305,7 +312,7 @@ func pollSelectionTable(
 			Total:         result.Empty,
 		})
 
-		if displayGeneralPercent && !onehundredPercentBase.IsZero() {
+		if displayEmptyPercent && !onehundredPercentBase.IsZero() {
 			data.Sums[len(data.Sums)-1].Perc = result.Empty.DivRound(onehundredPercentBase, 5).Mul(decimal.NewFromInt(100)).String()
 		}
 	}
@@ -317,7 +324,7 @@ func pollSelectionTable(
 			Total: valid,
 		})
 
-		if !onehundredPercentBase.IsZero() && config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoGeneral {
+		if displayValidPercent && !onehundredPercentBase.IsZero() {
 			data.Sums[len(data.Sums)-1].Perc = valid.DivRound(onehundredPercentBase, 5).Mul(decimal.NewFromInt(100)).String()
 		}
 	}

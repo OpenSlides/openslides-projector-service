@@ -197,10 +197,20 @@ func (r *PollResultSelection) OneHundredPercentBase(config *dsmodels.PollConfigS
 	}
 
 	switch config.OnehundredPercentBase {
-	case "no_general":
+	case dstypes.PollConfigSelection_OnehundredPercentBaseNoGeneral:
 		if config.StrikeOut {
 			optionVotes = optionVotes.Add(r.Nota)
 		}
+		return optionVotes
+	case dstypes.PollConfigSelection_OnehundredPercentBaseNoNota:
+		if config.StrikeOut {
+			optionVotes = optionVotes.Add(r.Nota)
+		} else {
+			optionVotes = optionVotes.Add(r.Empty)
+		}
+		return optionVotes
+	case dstypes.PollConfigSelection_OnehundredPercentBaseNoEmpty:
+		optionVotes = optionVotes.Add(r.Nota)
 		return optionVotes
 	}
 
