@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"time"
 
-	"github.com/rs/zerolog/log"
+	"github.com/OpenSlides/openslides-go/oslog"
 )
 
 // Logs metrics in a given duration
@@ -42,6 +42,6 @@ func logMetricMessage(pool *ProjectorPool) {
 	}
 
 	if data, err := json.Marshal(metrics); err == nil {
-		log.Info().RawJSON("metric", data).Msg("")
+		oslog.Metric(data)
 	}
 }
