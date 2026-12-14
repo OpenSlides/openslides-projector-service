@@ -435,8 +435,10 @@ func pollSingleVotesResult(
 		data.OnehundredPercentBase = onehundredPercentBase
 		data.ShowValidVotesPercent = config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseDisabled
 		data.GlobalOptionInBase = config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoGeneral &&
+			config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseNoNota &&
 			config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseDisabled
 		data.DisplayPercAbstain = config.OnehundredPercentBase == dstypes.PollConfigSelection_OnehundredPercentBaseNoGeneral ||
+			config.OnehundredPercentBase == dstypes.PollConfigSelection_OnehundredPercentBaseNoNota ||
 			config.OnehundredPercentBase == dstypes.PollConfigSelection_OnehundredPercentBaseCast ||
 			config.OnehundredPercentBase == dstypes.PollConfigSelection_OnehundredPercentBaseEntitled ||
 			config.OnehundredPercentBase == dstypes.PollConfigSelection_OnehundredPercentBaseEntitledPresent ||
