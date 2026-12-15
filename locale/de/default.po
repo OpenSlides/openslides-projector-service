@@ -1,20 +1,29 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the PACKAGE package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 # 
 # Translators:
 # Joshua Sangmeister <joshua.sangmeister@gmail.com>, 2024
-# Katharina <karmitt2@web.de>, 2024
 # Elblinator, 2025
 # Birte Spekker <birte.spekker@intevation.de>, 2025
-# Emanuel Schütze <emanuel.schuetze@intevation.de>, 2025
+# Katharina <karmitt2@web.de>, 2026
+# Emanuel Schütze <emanuel.schuetze@intevation.de>, 2026
 # 
+#, fuzzy
 msgid ""
 msgstr ""
-"Last-Translator: Emanuel Schütze <emanuel.schuetze@intevation.de>, 2025\n"
+"Project-Id-Version: PACKAGE VERSION\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-15 09:54+0100\n"
+"PO-Revision-Date: 2021-05-09 20:21+0000\n"
+"Last-Translator: Emanuel Schütze <emanuel.schuetze@intevation.de>, 2026\n"
 "Language-Team: German (https://app.transifex.com/openslides/teams/14270/de/)\n"
+"MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Language: de\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"mime-version: 1.0\n"
 
 msgid "\"0\" means an unlimited number of active accounts"
 msgstr "\"0\" bedeutet eine unbegrenzte Anzahl an aktiven Accounts"
@@ -25,21 +34,8 @@ msgstr "\"0\" bedeutet eine unbegrenzte Anzahl an aktiven Veranstaltungen"
 msgid "%num% emails were send sucessfully."
 msgstr "%num% E-Mails wurden erfolgreich versandt."
 
-msgid ""
-"%num% participants could not be locked out because they have administrative "
-"permissions."
-msgstr ""
-"%num% Teilnehmende konnten nicht ausgeschlossen werden, da sie  "
-"administrative Berechtigungen haben."
-
-msgid "-Ä"
-msgstr "-Ä"
-
 msgid "100% base"
 msgstr "100-%-Basis"
-
-msgid "<unknown motion>"
-msgstr "<unbekannter Antrag>"
 
 msgid "<unknown>"
 msgstr "<unbekannt>"
@@ -84,6 +80,12 @@ msgstr ""
 msgid "About me"
 msgstr "Über mich"
 
+msgid "Absent"
+msgstr "Abwesend"
+
+msgid "Absolute majority"
+msgstr "Absolute Mehrheit"
+
 msgid "Abstain"
 msgstr "Enthaltung"
 
@@ -117,6 +119,9 @@ msgstr "Accountadmin"
 msgid "Account created"
 msgstr "Account erstellt"
 
+msgid "Account is public."
+msgstr "Account ist öffentlich."
+
 msgid "Account successfully added."
 msgstr "Account erfolgreich hinzugefügt."
 
@@ -128,6 +133,10 @@ msgstr "Accounts erstellt"
 
 msgid "Accounts updated"
 msgstr "Accounts aktualisiert"
+
+msgid "Accounts were set to inactive, except for your own account."
+msgstr ""
+"Alle Accounts wurden auf inaktiv gesetzt, mit Ausnahme des eigenen Accounts."
 
 msgid "Accounts with errors"
 msgstr "Accounts mit Fehlern"
@@ -150,8 +159,14 @@ msgstr "Rückverfolgung aktivieren"
 msgid "Activate closed meeting"
 msgstr "Geschlossene Veranstaltung aktivieren"
 
+msgid "Activate consultation sequence"
+msgstr "Beratungsfolge aktivieren"
+
 msgid "Activate design"
 msgstr "Design aktivieren"
+
+msgid "Activate live voting"
+msgstr "Live-Stimmabgabe aktivieren"
 
 msgid "Activate public access"
 msgstr "Öffentlichen Zugang aktivieren"
@@ -225,6 +240,9 @@ msgstr "Hinzufügen"
 msgid "Add answer"
 msgstr "Antwort hinzufügen"
 
+msgid "Add item"
+msgstr "Eintrag hinzufügen"
+
 msgid "Add me"
 msgstr "Füge mich hinzu"
 
@@ -236,9 +254,6 @@ msgstr "Neue benutzerdefinierte Übersetzung hinzufügen"
 
 msgid "Add new entry"
 msgstr "Neuen Eintrag hinzufügen"
-
-msgid "Add option"
-msgstr "Option hinzufügen"
 
 msgid "Add timer"
 msgstr "Timer hinzufügen"
@@ -275,6 +290,11 @@ msgstr ""
 "Es könnten zusätzliche Spalten nach den erforderlichen Spalten vorhanden "
 "sein. Diese haben jedoch keinen Einfluss auf den Import."
 
+msgid "Adds participants, structure levels and groups to target meeting."
+msgstr ""
+"Teilnehmende, Gliederungsebenen und Gruppen werden in der Zielveranstaltung "
+"hinzugefügt."
+
 msgid "Administration roles"
 msgstr "Administrationsrollen"
 
@@ -308,14 +328,17 @@ msgstr "Tagesordnungspunkte werden bearbeitet. Bitte warten ..."
 msgid "Agenda visibility"
 msgstr "Sichtbarkeit in der Tagesordnung"
 
+msgid "Agenda votes"
+msgstr "Tagesordnung-Abstimmungen"
+
 msgid "Align"
 msgstr "Ausrichtung"
 
 msgid "All"
 msgstr "Alle"
 
-msgid "All casted ballots"
-msgstr "Alle abgegebenen Stimmzettel"
+msgid "All cast ballots"
+msgstr "Alle abgegebene Stimmzettel"
 
 msgid "All changes of this settings group will be lost!"
 msgstr "Alle Änderungen von dieser Einstellungsseite gehen verloren!"
@@ -341,9 +364,6 @@ msgstr "Alle Themen werden gelöscht und sind danach nicht mehr zugänglich."
 msgid "All valid ballots"
 msgstr "Alle gültigen Stimmzettel"
 
-msgid "All votes will be lost."
-msgstr "Alle Stimmen gehen verloren."
-
 msgid "Allow amendments of amendments"
 msgstr "Änderungsanträge zu Änderungsanträgen erlauben"
 
@@ -362,6 +382,9 @@ msgstr "Weiterleitung von Änderungsanträgen möglich"
 msgid "Allow forwarding of motions"
 msgstr "Weiterleitung von Anträgen möglich"
 
+msgid "Allow limiting the amount of yes votes per candidate"
+msgstr "Anzahl der Ja-Stimmen pro Kandidat begrenzen"
+
 msgid "Allow one participant multiple times on the same list"
 msgstr "Einen Teilnehmenden mehrfach auf derselben Liste zulassen"
 
@@ -378,8 +401,11 @@ msgstr "Antragsteller*in darf bearbeiten"
 msgid "Allow support"
 msgstr "Unterstützung möglich"
 
-msgid "Allow to accumulate several votes on one candidate (\"comulative voting\")"
-msgstr "Mehrere Stimmen auf einen Kandidaten erlauben (\"kumulieren\")"
+msgid "Allow to accumulate several votes on one option (\"cumulative voting\")"
+msgstr "Mehrere Stimmen auf eine Option erlauben (\"kumulieren\")"
+
+msgid "Allow to limit options that can be voted"
+msgstr "Optionen einschränken, über die abgestimmt werden kann, erlauben"
 
 msgid "Allow users to set themselves as present"
 msgstr "Teilnehmende erlauben sich selbst auf anwesend zu setzen"
@@ -418,8 +444,41 @@ msgstr "Änderungsanträge können mehrere Absätze ändern"
 msgid "Amendments to"
 msgstr "Änderungsanträge zu"
 
+msgid "Amount must not exceed amount of available options."
+msgstr "Wert darf die Anzahl der verfügbaren Optionen nicht überschreiten."
+
+msgid "Amount must not exceed max amount of options."
+msgstr "Wert darf die maximale Anzahl an Optionen nicht überschreiten."
+
+msgid "Amount must not exceed max amount of votes."
+msgstr "Wert darf die maximale Stimmenanzahl nicht überschreiten."
+
+msgid "Amount needs to be at least 0."
+msgstr "Wert muss mind. 0 sein."
+
+msgid "Amount needs to be at least 1."
+msgstr "Wert muss mind. 1 sein."
+
 msgid "Amount of accounts"
 msgstr "Anzahl der Accounts"
+
+msgid "Amount of active filters"
+msgstr "Anzahl der aktiven Filter"
+
+msgid "Amount of applause"
+msgstr "Applausstärke"
+
+msgid "Amount of changes"
+msgstr "Anzahl der Änderungen"
+
+msgid "Amount of disabled elements"
+msgstr "Anzahl der deaktivierten Elemente"
+
+msgid "Amount of filtered categories"
+msgstr "Anzahl der gefilterten Sachgebiete"
+
+msgid "Amount of filtered tags"
+msgstr "Anzahl der gefilterten Schlagwörter"
 
 msgid "Amount of meetings"
 msgstr "Anzahl der Veranstaltungen"
@@ -427,17 +486,29 @@ msgstr "Anzahl der Veranstaltungen"
 msgid "Amount of motions"
 msgstr "Anzahl der Anträge"
 
-msgid "Amount of votes"
-msgstr "Anzahl der Stimmen"
+msgid "Amount of motions in category"
+msgstr "Anzahl der Anträge im Sachgebiet"
+
+msgid "Amount of persons waiting on this list of speakers"
+msgstr "Anzahl der Personen, die auf dieser Rednerliste auf wartend stehen"
+
+msgid "Amount per candidate"
+msgstr "Wert pro Kandidat"
+
+msgid "Amount per option"
+msgstr "Wert pro Option"
 
 msgid "An error occurred while voting."
 msgstr "Bei der Stimmabgabe ist ein Fehler aufgetreten."
 
+msgid "An internal server error occurred in the vote service."
+msgstr "Ein interner Serverfehler ist im Vote-Service aufgetreten."
+
 msgid "An unknown error occurred."
 msgstr "Ein unbekannter Fehler ist aufgetreten."
 
-msgid "Anonymize votes"
-msgstr "Stimmen anonymisieren"
+msgid "Anonymize"
+msgstr "Anonymisieren"
 
 msgid "Anonymizing can only be done after finishing a poll."
 msgstr "Anonymisieren kann erst nach Beenden der Stimmabgabe erfolgen."
@@ -492,11 +563,6 @@ msgid ""
 "Are you sure you want to add the following time onto every structure level?"
 msgstr ""
 "Soll die folgende Zeit wirklich auf jede Gliederungsebene aufaddiert werden?"
-
-msgid "Are you sure you want to anonymize all votes? This cannot be undone."
-msgstr ""
-"Sollen alle Stimmen wirklich anonymisiert werden? Dies kann nicht rückgängig"
-" gemacht werden."
 
 msgid "Are you sure you want to archive this meeting?"
 msgstr "Soll diese Veranstaltung wirklich archiviert werden?"
@@ -570,9 +636,6 @@ msgstr "Soll dieses Gremium wirklich gelöscht werden?"
 msgid "Are you sure you want to delete this countdown?"
 msgstr "Soll dieser Countdown wirklich gelöscht werden?"
 
-msgid "Are you sure you want to delete this election?"
-msgstr "Soll diese Wahl wirklich gelöscht werden?"
-
 msgid "Are you sure you want to delete this entry?"
 msgstr "Soll dieser Eintrag wirklich gelöscht werden?"
 
@@ -590,9 +653,6 @@ msgstr "Soll diese Veranstaltung wirklich gelöscht werden?"
 
 msgid "Are you sure you want to delete this message?"
 msgstr "Soll diese Mitteilung wirklich gelöscht werden?"
-
-msgid "Are you sure you want to delete this motion block?"
-msgstr "Soll dieser Antragsblock wirklich gelöscht werden?"
 
 msgid "Are you sure you want to delete this motion?"
 msgstr "Soll dieser Antrag wirklich gelöscht werden?"
@@ -618,11 +678,6 @@ msgstr "Soll diese Abstimmung wirklich gelöscht werden?"
 msgid "Are you sure you want to delete this workflow?"
 msgstr "Soll dieser Arbeitsablauf wirklich gelöscht werden?"
 
-msgid "Are you sure you want to discard all changes and update this form?"
-msgstr ""
-"Sollen alle Änderungen wirklich verworfen und dieses Formular aktualisiert "
-"werden?"
-
 msgid "Are you sure you want to discard this amendment?"
 msgstr "Soll dieser Änderungsantrag wirklich verworfen werden?"
 
@@ -635,13 +690,6 @@ msgid ""
 msgstr ""
 "Soll diese Wortmeldung inkl. aller Zwischenfragen wirklich beendet werden?"
 
-msgid ""
-"Are you sure you want to generate new passwords for all selected "
-"participants?"
-msgstr ""
-"Sollen wirklich neue Passwörter für alle ausgewählte Teilnehmende generiert "
-"werden?"
-
 msgid "Are you sure you want to irrevocably remove your point of order?"
 msgstr ""
 "Soll wirklich der Geschäftsordnungsantrag unwiderruflich zurückgezogen "
@@ -653,13 +701,6 @@ msgstr "Soll diese Datei/Verzeichnis wirklich veröffentlicht werden?"
 msgid "Are you sure you want to number all agenda items?"
 msgstr "Sollen alle Tagesordnungspunkte wirklich neu nummeriert werden?"
 
-msgid ""
-"Are you sure you want to override the state of all motions of this motion "
-"block?"
-msgstr ""
-"Soll der Status von allen Anträgen aus diesem Antragsblock wirklich "
-"überschrieben werden?"
-
 msgid "Are you sure you want to remove all selected items from the agenda?"
 msgstr ""
 "Sollen alle ausgewählten Einträge wirklich aus der Tagesordnung entfernt "
@@ -670,9 +711,6 @@ msgstr "Sollen diese Teilnehmende wirklich entfernt werden?"
 
 msgid "Are you sure you want to remove this entry from the agenda?"
 msgstr "Soll dieser Eintrag wirklich aus der Tagesordnung entfernt werden?"
-
-msgid "Are you sure you want to remove this motion from motion block?"
-msgstr "Soll dieser Antrag wirklich aus dem Antragsblock entfernt werden?"
 
 msgid "Are you sure you want to remove this participant?"
 msgstr "Soll diese/r Teilnehmende wirklich entfernt werden?"
@@ -692,11 +730,6 @@ msgid "Are you sure you want to reset all options to default settings?"
 msgstr ""
 "Sollen wirklich alle Optionen auf Werkseinstellung zurückgesetzt werden?"
 
-msgid "Are you sure you want to reset all passwords to the default ones?"
-msgstr ""
-"Sollen wirklich alle Passwörter auf die initialen Passwörter zurückgesetzt "
-"werden?"
-
 msgid ""
 "Are you sure you want to reset the time to the last set value? It will be "
 "reset to:"
@@ -704,18 +737,8 @@ msgstr ""
 "Soll die Zeit wirklich auf den zuletzt eingestellten Wert zurückgesetzt "
 "werden? Sie wird zurückgesetzt auf:"
 
-msgid "Are you sure you want to reset this vote?"
-msgstr "Soll diese Abstimmung wirklich zurückgesetzt werden?"
-
 msgid "Are you sure you want to send an invitation email to the user?"
 msgstr "Soll wirklich eine E-Mail den diesen Nutzer gesendet werden?"
-
-msgid "Are you sure you want to send an invitation email?"
-msgstr "Soll wirklich eine Einladungs-E-Mail gesendet werden?"
-
-msgid "Are you sure you want to send emails to all selected participants?"
-msgstr ""
-"Sollen E-Mails wirklich an alle ausgewählten Teilnehmende gesendet werden?"
 
 msgid "Are you sure you want to stop this voting?"
 msgstr "Soll die Stimmabgabe wirklich beendet werden?"
@@ -743,11 +766,26 @@ msgstr "Nachfragen, voreingestellt ja"
 msgid "At least"
 msgstr "mindestens"
 
-msgid "At most"
-msgstr "höchstens"
+msgid "At least {{num}} options"
+msgstr "Mindestens {{num}} Optionen"
+
+msgid "At least {{num}} votes"
+msgstr "Mindestens {{num}} Stimmen"
+
+msgid "At most {{numVotes}} votes per candidate"
+msgstr "Maximal {{numVotes}} Stimmen pro Kandidat"
 
 msgid "Attachments"
 msgstr "Anhänge"
+
+msgid "Attachments (PDF embedded)"
+msgstr "Anhänge (PDF eingebettet)"
+
+msgid "Attachments (URL)"
+msgstr "Anhänge (URL)"
+
+msgid "Attachments to motions cannot be forwarded"
+msgstr "Anhänge zu Anträgen können nicht weitergeleitet werden"
 
 msgid ""
 "Attention: Accounts will add to the default group of each meeting only. If "
@@ -794,11 +832,17 @@ msgstr "Autopilot-Widgets"
 msgid "Autoupdate unhealthy"
 msgstr "Autoupdate nicht in Ordnung"
 
+msgid "Available options to select"
+msgstr "Zur Auswahl stehende Optionen"
+
 msgid "Available sizes are 10, 11 and 12"
 msgstr "Verfügbaren Größen sind 10, 11 und 12"
 
 msgid "Available votes"
 msgstr "Verfügbare Stimmen"
+
+msgid "Available yes votes"
+msgstr "Verfügbare Ja-Stimmen"
 
 msgid "Back"
 msgstr "Zurück"
@@ -827,7 +871,7 @@ msgstr "Wahlgang gelöscht"
 msgid "Ballot opened"
 msgstr "Wahlgang eröffnet"
 
-msgid "Ballot papers"
+msgid "Ballot paper"
 msgstr "Stimmzettel"
 
 msgid "Ballot published"
@@ -1102,6 +1146,9 @@ msgstr "Kann aufgrund von Fehlern nicht importieren werden"
 msgid "Can put oneself on the list of speakers"
 msgstr "Darf sich selbst auf die Redeliste setzen"
 
+msgid "Can read"
+msgstr "Darf lesen"
+
 msgid "Can receive motions"
 msgstr "Darf Anträge erhalten"
 
@@ -1125,10 +1172,10 @@ msgstr "Darf Wahlen sehen"
 
 msgid ""
 "Can see email, username, membership number, SSO identification and locked "
-"out state of all participants."
+"out state of all participants and can see mandate check."
 msgstr ""
 "Darf E-Mail, Benutzername, Mitgliedsnummer, SSO-Kennung und ausgeschlossen-"
-"Zustand aller Teilnehmenden sehen."
+"Zustand aller Teilnehmenden sowie die Mandatsprüfung sehen."
 
 msgid "Can see files"
 msgstr "Darf Dateien sehen"
@@ -1165,6 +1212,9 @@ msgstr "Darf Herkunftsantrag sehen"
 
 msgid "Can see participants"
 msgstr "Darf Teilnehmende sehen"
+
+msgid "Can see results before published for all."
+msgstr "Darf Ergebnisse sehen bevor diese für alle veröffentlicht werden."
 
 msgid "Can see sensitive data"
 msgstr "Darf sensible Daten sehen"
@@ -1257,8 +1307,20 @@ msgstr ""
 "Persönliche Daten: Name, Pronomen, Geschlecht\n"
 "Veranstaltungsspezifische Informationen: Gliederungsebene, Gruppe, Teilnehmendennummer, Über mich, Anwesenheitsstatus."
 
+msgid "Can see the progress bar of a running voting."
+msgstr "Darf den Fortschrittsbalken einer laufenden Stimmabgabe sehen."
+
 msgid "Can see the projector"
 msgstr "Darf den Projektor sehen"
+
+msgid "Can see unpublished election results"
+msgstr "Darf unveröffentlichte Wahlergebnisse sehen"
+
+msgid "Can see unpublished voting results"
+msgstr "Darf unveröffentlichte Abstimmungsergebnisse sehen"
+
+msgid "Can see voting progress"
+msgstr "Darf Stimmabgabe-Fortschritt sehen"
 
 msgid "Can set and remove own delegation."
 msgstr "Kann eigene Stimmrechtsübertragungen setzen und entfernen."
@@ -1284,6 +1346,9 @@ msgstr ""
 "Darf Dateien hochladen, ändern und löschen, Ordner verwalten und "
 "Zugriffsbeschränkungen ändern."
 
+msgid "Can write"
+msgstr "Darf schreiben"
+
 msgid "Cancel"
 msgstr "Abbrechen"
 
@@ -1305,6 +1370,25 @@ msgstr "Kandidat*in entfernt"
 msgid "Candidates"
 msgstr "Kandidat*innen"
 
+msgid "Cannot archive meeting with active polls."
+msgstr ""
+"Eine Veranstaltung mit aktiver Stimmabgabe kann nicht archiviert werden."
+
+msgid ""
+"Cannot archive meeting with active speakers and polls. Check who is speaking"
+" in > [Participants] > [Contributions]."
+msgstr ""
+"Veranstaltung mit laufenden Wortmeldungen und Stimmabgaben kann nicht "
+"archiviert werden. Hier prüfen, wer noch spricht: > [Teilnehmende] > "
+"[Wortmeldungen]."
+
+msgid ""
+"Cannot archive meeting with active speakers. Check who is speaking in > "
+"[Participants] > [Contributions]."
+msgstr ""
+"Veranstaltung mit laufenden Wortmeldungen kann nicht archiviert werden. Hier"
+" prüfen, wer noch spricht: > [Teilnehmende] > [Wortmeldungen]."
+
 msgid "Cannot create meeting without administrator."
 msgstr "Veranstaltung kann ohne Administrator nicht erstellt werden."
 
@@ -1322,6 +1406,24 @@ msgstr "Veröffentlichte Dateien können nicht verschoben werden"
 
 msgid "Cannot receive motions"
 msgstr "Darf keine Anträge erhalten"
+
+msgid "Cast a maximum of {{num}} votes"
+msgstr "Höchstens {{num}} Stimmen vergeben"
+
+msgid "Cast a maximum of {{num}} votes per option"
+msgstr " Höchstens {{num}} Stimmen pro Option"
+
+msgid "Cast at least {{min}} and no more than {{max}} votes"
+msgstr "Mindestens {{min}} und höchstens {{max}} Stimmen vergeben"
+
+msgid "Cast at least {{num}} votes"
+msgstr "Mindestens {{num}} Stimmen vergeben"
+
+msgid "Cast ballots"
+msgstr "Abgegebene Stimmzettel"
+
+msgid "Casted ballots"
+msgstr "Abgegebene Stimmzettel"
 
 msgid "Categories"
 msgstr "Sachgebiete"
@@ -1383,14 +1485,14 @@ msgstr "Änderungen"
 msgid "Changes of all settings group will be lost!"
 msgstr "Änderungen in allen Einstellungsseiten gehen verloren!"
 
+msgid "Changing admins on same level is not possible"
+msgstr "Admins auf der gleichen Ebene ändern ist nicht möglich"
+
 msgid "Chat"
 msgstr "Chat"
 
 msgid "Chat groups"
 msgstr "Chatgruppen"
-
-msgid "Check datastore"
-msgstr "Datastore überprüfen"
 
 msgid "Check in or check out participants based on their participant numbers:"
 msgstr ""
@@ -1486,6 +1588,9 @@ msgstr "Erledigte Einträge"
 msgid "Collapse all"
 msgstr "Alle zusammenklappen"
 
+msgid "Collision with existing change recommendation"
+msgstr "Kollision mit anderer Änderungsempfehlung"
+
 msgid "Color"
 msgstr "Farbe"
 
@@ -1537,11 +1642,13 @@ msgstr "Committee-Management-Level aktualisiert"
 msgid "Committee admin"
 msgstr "Gremienadmin"
 
+msgid ""
+"Committee admins may only set the committee admins of their subcommittees"
+msgstr ""
+"Gremienadmins dürfen andere Gremienadmins nur in ihren Untergremien setzen."
+
 msgid "Committee management"
 msgstr "Gremienverwaltung"
-
-msgid "Committee managers"
-msgstr "Gremienverwalter"
 
 msgid "Committee name"
 msgstr "Gremiumname"
@@ -1570,9 +1677,6 @@ msgstr "Konferenzraum"
 msgid "Confirm new password"
 msgstr "Neues Passwort bestätigen"
 
-msgid "Confirmation of the nomination list"
-msgstr "Bestätigung der Wahlvorschlagsliste"
-
 msgid "Congratuations! Your browser is supported by OpenSlides."
 msgstr "Glückwunsch! Ihr Browser wird von OpenSlides unterstützt. "
 
@@ -1581,6 +1685,9 @@ msgstr "Vier gewinnt"
 
 msgid "Connect all users to live conference automatically."
 msgstr "Alle Nutzer automatisch mit der Livekonferenz verbinden"
+
+msgid "Consultation sequence"
+msgstr "Beratungsfolge"
 
 msgid "Content"
 msgstr "Inhalt"
@@ -1603,8 +1710,20 @@ msgstr "Einbringung"
 msgid "Contributions"
 msgstr "Wortmeldungen"
 
+msgid "Copy"
+msgstr "Kopieren"
+
+msgid "Copy agenda item"
+msgstr "Tagesordnungspunkt kopieren"
+
+msgid "Copy agenda items"
+msgstr "Tagesordnungspunkte kopieren"
+
 msgid "Copy report to clipboard"
 msgstr "Bericht in die Zwischenablage kopieren"
+
+msgid "Copy to"
+msgstr "Kopieren nach"
 
 msgid "Count completed requests to speak"
 msgstr "Abgeschlossene Wortmeldungen zählen"
@@ -1641,6 +1760,9 @@ msgstr "Nutzer anlegen"
 
 msgid "Creating PDF file ..."
 msgstr "PDF-Datei wird erstellt ..."
+
+msgid "Creating motion exports"
+msgstr "Antragsexport wird erstellt"
 
 msgid "Creation"
 msgstr "Erstellung"
@@ -1684,9 +1806,6 @@ msgstr "Aktuell projiziert"
 msgid "Custom aspect ratio"
 msgstr "Eigenes Seitenverhältnis"
 
-msgid "Custom number of ballot papers"
-msgstr "Benutzerdefinierte Anzahl von Stimmzetteln"
-
 msgid "Custom translations"
 msgstr "Benutzerdefinierte Übersetzungen"
 
@@ -1699,11 +1818,8 @@ msgstr "Dunkler Modus"
 msgid "Dashboard"
 msgstr "Dashboard"
 
-msgid "Datastore is corrupt! See the console for errors."
-msgstr "Der Datastore ist beschädigt! Mehr Details in der Konsole."
-
-msgid "Datastore is ok!"
-msgstr "Der Datastore ist ok!"
+msgid "Deactivate"
+msgstr "Deaktiviert"
 
 msgid "Decision"
 msgstr "Entscheidung"
@@ -1729,6 +1845,9 @@ msgstr "Voreingestellte Gruppen mit Stimmrecht"
 msgid "Default line numbering"
 msgstr "Voreingestellte Zeilennummerierung"
 
+msgid "Default required majority"
+msgstr "Voreingestellte erforderliche Mehrheit"
+
 msgid ""
 "Default speaking time contingent for parliamentary groups (structure levels)"
 " in seconds"
@@ -1747,9 +1866,6 @@ msgstr ""
 
 msgid "Default vote weight"
 msgstr "Standard-Stimmgewicht"
-
-msgid "Default voting duration"
-msgstr "Voreingestellte Dauer der Stimmabgabe"
 
 msgid "Default voting method"
 msgstr "Voreingestellte Abstimmungsmethode"
@@ -1872,11 +1988,17 @@ msgstr "Bekam keine E-Mail"
 msgid "Diff version"
 msgstr "Änderungsdarstellung"
 
+msgid "Direct link to poll detail view"
+msgstr "Direktlink zur Detailansicht der Stimmabgabe"
+
 msgid "Disabled (no percents)"
 msgstr "Deaktiviert (keine Prozente)"
 
 msgid "Disallow new point of order when list of speakers is closed"
 msgstr "Stellen eines GO-Antrags bei geschlossener Redeliste verbieten"
+
+msgid "Display result as"
+msgstr "Ergebnis anzeigen als"
 
 msgid "Display type"
 msgstr "Anzeigeformat"
@@ -1905,10 +2027,6 @@ msgstr "Wollen Sie wirklich alle Änderungen verwerfen?"
 msgid "Do you really want to go ahead?"
 msgstr "Wollen Sie die Aktion wirklich fortsetzen?"
 
-msgid "Do you really want to lock this participant out of the meeting?"
-msgstr ""
-"Wollen Sie diesen Teilnehmenden wirklich aus der Veranstaltung ausschließen?"
-
 msgid ""
 "Do you really want to make available this meeting as a public template?"
 msgstr ""
@@ -1922,15 +2040,6 @@ msgid "Do you really want to stop sharing this meeting as a public template?"
 msgstr ""
 "Wollen Sie wirklich aufhören diese Veranstaltung als öffentliche Vorlage zu "
 "nutzen?"
-
-msgid "Do you really want to undo the lock out of the participant?"
-msgstr ""
-"Wollen Sie das Ausschließen des Teilnehmenden wirklich rückgängig machen?"
-
-msgid "Do you want to update the amendment text? All changes will be lost."
-msgstr ""
-"Möchten Sie den Änderungsantragstext aktualisieren? Alle Änderungen gehen "
-"verloren."
 
 msgid "Does not have notes"
 msgstr "Hat keine Notizen"
@@ -1949,6 +2058,9 @@ msgstr "Verzeichnis herunterladen"
 
 msgid "Download the file"
 msgstr "Datei herunterladen"
+
+msgid "Downloading attachments"
+msgstr "Anhänge herunterladen"
 
 msgid "Drop files into this area OR click here to select files"
 msgstr ""
@@ -2039,9 +2151,6 @@ msgstr "Schlagwort bearbeiten"
 msgid "Edit the whole motion text"
 msgstr "Vollständigen Antragstext bearbeiten"
 
-msgid "Edit to enter votes."
-msgstr "Bearbeiten, um Stimmen einzugeben."
-
 msgid "Edit topic"
 msgstr "Thema bearbeiten"
 
@@ -2057,14 +2166,18 @@ msgstr "Wahl"
 msgid "Election documents"
 msgstr "Wahlunterlagen"
 
-msgid "Election method"
-msgstr "Wahlmethode"
-
 msgid "Elections"
 msgstr "Wahlen"
 
 msgid "Elections (PDF settings)"
 msgstr "Wahlen (PDF-Einstellungen)"
+
+msgid ""
+"Elections with one candidate will always default to Yes/No/Abstain "
+"regardless of what is set here."
+msgstr ""
+"Wahlen mit nur einem Kandidaten werden unabhängig von dieser Einstellung "
+"immer mit Ja/Nein/Enthaltung durchgeführt."
 
 msgid "Element"
 msgstr "Element"
@@ -2080,9 +2193,6 @@ msgstr "Nachrichtentext"
 
 msgid "Email sent"
 msgstr "E-Mail gesendet"
-
-msgid "Email settings"
-msgstr "E-Mail-Einstellungen"
 
 msgid "Email subject"
 msgstr "Betreff"
@@ -2257,9 +2367,6 @@ msgstr ""
 "Geben Sie Ihre E-Mail-Adresse ein, um einen Link zum Zurücksetzen des "
 "Passworts zu erhalten."
 
-msgid "Entitled present users"
-msgstr "anwesende Stimmberechtigte"
-
 msgid "Entitled to vote"
 msgstr "Stimmberechtigte"
 
@@ -2277,9 +2384,6 @@ msgstr "Fehler bei der PDF-Erstellung der Wahl:"
 
 msgid "Error during PDF creation of motion:"
 msgstr "Fehler bei der PDF-Erstellung in Antrag"
-
-msgid "Error in form field."
-msgstr "Fehler im Formularfeld."
 
 msgid "Error talking to autoupdate service"
 msgstr "Fehler bei der Kommunikation mit dem Autoupdate-Service"
@@ -2355,6 +2459,9 @@ msgstr "Externe ID"
 msgid "Fallback"
 msgstr "Fallback"
 
+msgid "Fallback mode"
+msgstr "Fallback-Modus"
+
 msgid "Favorites"
 msgstr "Favoriten"
 
@@ -2391,14 +2498,14 @@ msgstr "Erstredner*in"
 msgid "First state"
 msgstr "Erster Status"
 
+msgid "First value must be less or equal than second value."
+msgstr "Erster Wert muss kleiner oder gleich dem zweiten Wert sein."
+
 msgid "Follow recommendation"
 msgstr "Empfehlung folgen"
 
 msgid "Follow recommendations for all motions"
 msgstr "Empfehlungen für alle Anträge folgen"
-
-msgid "Following users are currently editing this motion:"
-msgstr "Folgende Nutzer bearbeiten aktuell diesen Antrag:"
 
 msgid "Font bold"
 msgstr "Schriftart fett"
@@ -2428,10 +2535,6 @@ msgstr ""
 "1. Gruppenrecht vergeben (Gruppe festlegen, die Anträge unterstützen darf)<br>\n"
 "2. Arbeitsablauf anpassen (Status festlegen, in dem Anträge unterstützt werden dürfen)<br>\n"
 "3. Mindestanzahl eintragen (siehe nächstes Feld)"
-
-msgid ""
-"For large instances this may block the server to the point of unusability"
-msgstr "Bei großen Instanzen kann dies den Server stark blockieren."
 
 msgid "Foreground color"
 msgstr "Vordergrundfarbe"
@@ -2472,6 +2575,9 @@ msgstr "Weiterleitung erstellt"
 msgid "Forwarding of motion"
 msgstr "Weiterleitung von Antrag"
 
+msgid "From"
+msgstr "Von"
+
 msgid "Front page title"
 msgstr "Titel der Startseite"
 
@@ -2499,6 +2605,9 @@ msgstr "Generelle Enthaltung"
 msgid "General approval"
 msgstr "Generelle Zustimmung"
 
+msgid "General options"
+msgstr "Generelle Optionen"
+
 msgid "General rejection"
 msgstr "Generelle Ablehnung"
 
@@ -2519,6 +2628,12 @@ msgstr "Vorname"
 
 msgid "Global headbar color"
 msgstr "Kopfzeilenfarbe"
+
+msgid "Global search"
+msgstr "Globale Suche"
+
+msgid "Go to committee"
+msgstr "Zum Gremium"
 
 msgid "Go to line"
 msgstr "Springe zur Zeile"
@@ -2780,6 +2895,20 @@ msgstr "Inkonsistente Daten."
 msgid "Inconsistent data. Please delete this change recommendation."
 msgstr "Inkonsistente Daten. Bitte löschen Sie diese Änderungsempfehlung."
 
+msgid ""
+"Indicates if a majority of more than 50% was reached, dependent on the "
+"100%-base."
+msgstr ""
+"Gibt an, ob eine Mehrheit von mehr als 50% erreicht wurde, bezogen auf die "
+"100-%-Basis."
+
+msgid ""
+"Indicates if a majority of two-thirds or more was reached, dependent on the "
+"100%-base."
+msgstr ""
+"Gibt an, ob eine Zwei-Drittel-Mehrheit oder mehr erreicht wurde, bezogen auf"
+" die 100-%-Basis."
+
 msgid "Information"
 msgstr "Information"
 
@@ -2834,11 +2963,11 @@ msgstr "Kurzintervention"
 msgid "Intervention speaking time in seconds"
 msgstr "Kurzintervention-Redezeit in Sekunden"
 
+msgid "Invalid ballots"
+msgstr "Ungültige Stimmzettel"
+
 msgid "Invalid line number"
 msgstr "Ungültige Zeilennummer"
-
-msgid "Invalid votes"
-msgstr "Ungültige Stimmen"
 
 msgid "Invite to conference room"
 msgstr "In den Konferenzraum einladen"
@@ -2938,17 +3067,26 @@ msgstr "Ist in keinen aktiven Veranstaltungen"
 msgid "Is not in archived meetings"
 msgstr "Ist in keinen archivierten Veranstaltungen"
 
+msgid "Is not locked out"
+msgstr "Ist nicht ausgeschlossen"
+
 msgid "Is not present"
 msgstr "Ist nicht anwesend"
 
 msgid "Is not public"
 msgstr "Ist nicht öffentlich"
 
+msgid "Is not published"
+msgstr "Ist nicht veröffentlicht"
+
 msgid "Is present"
 msgstr "Ist anwesend"
 
 msgid "Is public"
 msgstr "Ist öffentlich"
+
+msgid "Is published"
+msgstr "Ist veröffentlicht"
 
 msgid "Is speaker"
 msgstr "ist Redner*in"
@@ -2964,16 +3102,6 @@ msgid ""
 msgstr ""
 "Countdowns, die für Redelisten oder elektronische Stimmabgaben verwendet "
 "werden, dürfen nicht gelöscht werden."
-
-msgid ""
-"It is not allowed to set the permisson 'Can manage participants' to a locked"
-" out user. Please unset the lockout state before adding a group with this "
-"permission."
-msgstr ""
-"Es ist nicht erlaubt, die Berechtigung 'Darf Teilnehmende verwalten' auf "
-"einen ausgeschlossenen Benutzer zu setzen. Bitte heben Sie den "
-"Ausgeschlossen-Status auf, bevor Sie eine Gruppe mit dieser Berechtigung "
-"hinzufügen."
 
 msgid "It's a draw!"
 msgstr "Es ist ein Unentschieden!"
@@ -2995,6 +3123,13 @@ msgstr "Tagesordnungspunkt-Nummer"
 
 msgid "Items"
 msgstr "Einträge"
+
+msgid ""
+"Items of the type amendments, motion blocks and elections cannot be "
+"forwarded."
+msgstr ""
+"Änderungsanträge, Antragsblöcke und Wahlen können nicht weitergeleitet "
+"werden."
 
 msgid "Jitsi domain"
 msgstr "Jitsi-Domain"
@@ -3072,6 +3207,9 @@ msgstr "Anzahl der maximal aktiven Accounts"
 msgid "Limit of active meetings"
 msgstr "Anzahl der maximal aktiven Veranstaltungen"
 
+msgid "Limited to 100 motions"
+msgstr "Begrenzt auf 100 Anträge"
+
 msgid "Line"
 msgstr "Zeile"
 
@@ -3114,8 +3252,8 @@ msgstr "Redelisten"
 msgid "Live conference"
 msgstr "Livekonferenz"
 
-msgid "Live voting enabled"
-msgstr "Live Abstimmung aktivieren"
+msgid "Live voting"
+msgstr "Live-Stimmabgabe"
 
 msgid "Livestream"
 msgstr "Livestream"
@@ -3156,9 +3294,6 @@ msgstr "Abmelden"
 msgid "Lowest applause amount"
 msgstr "Niedrigster Applauswert"
 
-msgid "Main motion and line number"
-msgstr "Hauptantrag und Zeilennummer"
-
 msgid "Main speaker"
 msgstr "Hauptredner*in"
 
@@ -3168,20 +3303,26 @@ msgstr ""
 "Hintergrundfarbe der Meta-Informations-Box auf dem Projektor transparent "
 "anzeigen"
 
-msgid "Mandates switched sucessfully!"
-msgstr "Mandatswechsel erfolgreich."
+msgid "Mandate check"
+msgstr "Mandatsprüfung"
 
 msgid "Mark as personal favorite"
 msgstr "Als persönlichen Favorit markieren"
 
-msgid "Max votes cannot be greater than options."
-msgstr ""
-"Die maximale Stimmenanzahl darf nicht größer als die Anzahl der Optionen "
-"sein."
+msgid "Max amount of options"
+msgstr "Maximale Anzahl an Optionen"
 
-msgid "Max votes per option cannot be greater than max votes."
-msgstr ""
-"Max. Stimmenanzahl pro Option kann nicht größer sein als max. Stimmenanzahl"
+msgid "Max amount of votes"
+msgstr "Maximale Stimmenanzahl"
+
+msgid "Max amount of yes votes"
+msgstr "Maximale Anzahl an Ja-Stimmen"
+
+msgid "Max votes per option"
+msgstr "Maximale Stimmen pro Option"
+
+msgid "Maximum amount of options selected"
+msgstr "Maximale Anzahl an gewählten Optionen"
 
 msgid "Maximum amount of votes"
 msgstr "Maximale Stimmenanzahl"
@@ -3268,16 +3409,20 @@ msgstr "Metadaten des Identity Providers (IdP)"
 msgid "Metadata of Service Provider (SP)"
 msgstr "Metadaten des Service Providers (SP)"
 
-msgid "Min votes cannot be greater than max votes."
-msgstr ""
-"Die minimale Stimmenanzahl darf nicht größer als die maximale Stimmenanzahl "
-"sein."
+msgid "Min amount of options"
+msgstr "Minimale Anzahl an Optionen"
+
+msgid "Min amount of votes"
+msgstr "Minimale Stimmenanzahl"
 
 msgid "Minimal required version"
 msgstr "Minimal erforderliche Version"
 
 msgid "Minimize"
 msgstr "Minimieren"
+
+msgid "Minimum amount of options selected"
+msgstr "Minimale Anzahl an gewählten Optionen"
 
 msgid "Minimum amount of votes"
 msgstr "Minimale Stimmenanzahl"
@@ -3327,9 +3472,6 @@ msgstr "Änderungsempfehlung gelöscht"
 msgid "Motion change recommendation updated"
 msgstr "Änderungsempfehlung aktualisiert"
 
-msgid "Motion changed"
-msgstr "Antrag geändert"
-
 msgid "Motion created"
 msgstr "Antrag erstellt"
 
@@ -3356,6 +3498,15 @@ msgstr "Antragsbezeichner"
 
 msgid "Motion preamble"
 msgstr "Antragseinleitung"
+
+msgid "Motion supporter"
+msgstr "Unterstützer*in"
+
+msgid "Motion supporters"
+msgstr "Unterstützer*innen"
+
+msgid "Motion text"
+msgstr "Antragstext"
 
 msgid "Motion updated"
 msgstr "Antrag aktualisiert"
@@ -3435,9 +3586,6 @@ msgstr "Navigation zur Veranstaltung"
 msgid "Navigate to motion"
 msgstr "Navigation zum Antrag"
 
-msgid "Navigate to participant page from "
-msgstr "Navigation zur Teilnehmenden-Seite von"
-
 msgid "Navigate to the folder"
 msgstr "Navigation zum Verzeichnis"
 
@@ -3501,6 +3649,9 @@ msgstr "Neue Gruppe"
 msgid "New meeting"
 msgstr "Neue Veranstaltung"
 
+msgid "New messages"
+msgstr "Neue Nachrichten"
+
 msgid "New motion"
 msgstr "Neuer Antrag"
 
@@ -3525,6 +3676,9 @@ msgstr "Neuer Projektor"
 msgid "New state"
 msgstr "Neuer Status"
 
+msgid "New structure level"
+msgstr "Neue Gliederungsebene"
+
 msgid "New tag"
 msgstr "Neues Schlagwort"
 
@@ -3542,9 +3696,6 @@ msgstr "Neuer Arbeitsablauf"
 
 msgid "Next"
 msgstr "Weiter"
-
-msgid "Next page"
-msgstr "Nächste Seite"
 
 msgid "Next states"
 msgstr "Nächste Zustände"
@@ -3572,9 +3723,6 @@ msgstr "Kein Gremienadmin"
 
 msgid "No data"
 msgstr "Keine Daten"
-
-msgid "No data available"
-msgstr "Keine Daten verfügbar"
 
 msgid "No delegation of vote"
 msgstr "Keine Stimmrechtsübertragungen"
@@ -3606,26 +3754,20 @@ msgstr "Keine Veranstaltungen vorhanden"
 msgid "No meetings have been selected."
 msgstr "Es wurde noch keine Veranstaltung ausgewählt."
 
-msgid "No one has voted for this poll"
-msgstr "Niemand hat für diese Abstimmung gestimmt."
-
 msgid "No options found"
 msgstr "Keine Optionen gefunden"
 
 msgid "No per candidate"
 msgstr "Nein pro Kandidat"
 
+msgid "No per option"
+msgstr "Nein pro Option"
+
 msgid "No personal note"
 msgstr "Keine persönliche Notiz"
 
 msgid "No results found"
 msgstr "Keine Ergebnisse gefunden."
-
-msgid "No results yet"
-msgstr "Noch keine Ergebnisse"
-
-msgid "No results yet."
-msgstr "Noch keine Ergebnisse."
 
 msgid "No structure level"
 msgstr "Keine Gliederungsebene"
@@ -3642,8 +3784,8 @@ msgstr "Wahlvorschlagsliste"
 msgid "None"
 msgstr "aus"
 
-msgid "None of the selected motions can be forwarded."
-msgstr "Keiner der ausgewählten Anträge kann weitergeleitet werden."
+msgid "None of the selected agenda items can be copied."
+msgstr "Keiner der ausgewählten Tagesordnungspunkte kann kopiert werden."
 
 msgid "Normal (http/2)"
 msgstr "Normal (http/2)"
@@ -3654,14 +3796,14 @@ msgstr "Nicht gefunden"
 msgid "Not locked out"
 msgstr "Nicht ausgeschlossen"
 
+msgid "Not part of meeting"
+msgstr "Nicht Teil der Veranstaltung"
+
+msgid "Not present"
+msgstr "Nicht anwesend"
+
 msgid "Note on secret voting"
 msgstr "Hinweis zu geheimen Stimmabgaben"
-
-msgid ""
-"Note, that the default password will be changed to the new generated one."
-msgstr ""
-"Beachten Sie, dass das Passwort auf das neu generierte Passwort geändert "
-"wird."
 
 msgid "Note: Amendments cannot be forwarded without their parent motion."
 msgstr ""
@@ -3671,6 +3813,9 @@ msgstr ""
 msgid "Note: Amendments will not be forwarded."
 msgstr "Hinweis: Änderungsanträge werden nicht weitergeleitet."
 
+msgid "Note: Motions and elections will not be copied."
+msgstr "Hinweis: Anträge und Wahlen können nicht kopiert werden."
+
 msgid ""
 "Note: The public access setting is deactivated for the organization. Please "
 "contact your admins or hosting providers to activate the setting."
@@ -3678,13 +3823,6 @@ msgstr ""
 "Hinweis: Die Einstellung für den öffentlichen Zugang ist für diese "
 "Organisation deaktiviert. Bitte wenden Sie sich an Ihren Administrator oder "
 "Hosting-Provider, um die Einstellung zu aktivieren."
-
-msgid ""
-"Note: Your own password was not changed. Please use the password change "
-"dialog instead."
-msgstr ""
-"Hinweis: Ihr eigenes Passwort wurde nicht geändert. Nutzen Sie stattdessen "
-"die Passwort-Ändern-Funktion."
 
 msgid "Notes"
 msgstr "Notizen"
@@ -3704,17 +3842,8 @@ msgstr "Anträge nummerieren"
 msgid "Number of (minimum) required supporters for a motion"
 msgstr "Mindestanzahl erforderlicher Unterstützer*innen für einen Antrag"
 
-msgid "Number of all delegates"
-msgstr "Anzahl aller Delegierten"
-
-msgid "Number of all participants"
-msgstr "Anzahl aller Teilnehmenden"
-
 msgid "Number of all requests to speak"
 msgstr "Anzahl aller Wortmeldungen"
-
-msgid "Number of ballot papers"
-msgstr "Stimmzettelanzahl"
 
 msgid "Number of candidates"
 msgstr "Kandidatenanzahl"
@@ -3782,9 +3911,6 @@ msgstr "Offline-Modus"
 msgid "Ok"
 msgstr "Ok"
 
-msgid "Old account of"
-msgstr "Alter Account von"
-
 msgid "Old password"
 msgstr "Altes Passwort"
 
@@ -3793,9 +3919,6 @@ msgstr "An"
 
 msgid "One email was send sucessfully."
 msgstr "Eine E-Mail wurde erfolgreich versandt."
-
-msgid "Only available for nominal voting"
-msgstr "Nur für namentliche Abstimmungen verfügbar"
 
 msgid "Only for committee admins"
 msgstr "Nur für Gremienadmins"
@@ -3847,6 +3970,9 @@ msgstr "Veranstaltung öffnen"
 
 msgid "Open projection dialog"
 msgstr "Projektionsdialog öffnen"
+
+msgid "Open projector in new tab"
+msgstr "Projektor im neuen Tab öffnen"
 
 msgid "OpenSlides URL"
 msgstr "OpenSlides-URL"
@@ -3990,9 +4116,6 @@ msgstr "Elterngremium"
 msgid "Parent committee name"
 msgstr "Elterngremiumname"
 
-msgid "Parent motion text changed"
-msgstr "Antragstext des Hauptantrags geändert"
-
 msgid "Parliament options"
 msgstr "Parlamentsoptionen"
 
@@ -4121,6 +4244,9 @@ msgstr "Persönliche Notizen"
 msgid "Phase"
 msgstr "Phase"
 
+msgid "Pie chart"
+msgstr "Kreisdiagramm"
+
 msgid "Playing against"
 msgstr "Spiel gegen"
 
@@ -4154,24 +4280,16 @@ msgstr "Bitte wählen Sie ein Stimmgewicht größer 0."
 msgid "Please select the directory:"
 msgstr "Bitte wählen Sie das Verzeichnis aus:"
 
-msgid ""
-"Please select your target meetings and enter the name of an existing group "
-"which should be assigned to the account in each meeting."
-msgstr ""
-"Bitte wählen Sie die gewünschten Zielveranstaltungen aus und geben Sie den "
-"Namen einer bestehenden Gruppe an, die dem Account in jeder Veranstaltung "
-"zugewiesen werden soll."
-
 msgid "Please update your browser or contact your system administration."
 msgstr ""
 "Bitte aktualisieren Sie Ihren Browser oder kontaktieren Sie Ihre "
 "Systemadministration."
 
-msgid "Please vote now!"
-msgstr "Bitte stimmen Sie jetzt ab!"
-
 msgid "Point of order"
 msgstr "GO-Antrag"
+
+msgid "Poll"
+msgstr ""
 
 msgid "Polls"
 msgstr "Umfragen"
@@ -4221,9 +4339,6 @@ msgstr "Vorschau"
 msgid "Previous"
 msgstr "Zurück"
 
-msgid "Previous page"
-msgstr "Vorherige Seite"
-
 msgid "Previous slides"
 msgstr "Letzte Folien"
 
@@ -4257,9 +4372,6 @@ msgstr "Aktuelle Wortmeldung projizieren"
 msgid "Project all structure levels"
 msgstr "Alle Gliederungsebenen projizieren"
 
-msgid "Project selection?"
-msgstr "Auswahl projizieren?"
-
 msgid "Projection"
 msgstr "Projektion"
 
@@ -4283,6 +4395,9 @@ msgstr "Projektor-Kopfgrafik"
 
 msgid "Projector logo"
 msgstr "Projektor-Logo"
+
+msgid "Projector selection"
+msgstr "Projektorauswahl"
 
 msgid "Projectors"
 msgstr "Projektoren"
@@ -4310,9 +4425,6 @@ msgstr "Öffentliche Vorlage erforderlich zur Erstellung neuer Veranstaltungen"
 
 msgid "Publish"
 msgstr "Veröffentlichen"
-
-msgid "Publish immediately"
-msgstr "Direkt veröffentlichen"
 
 msgid "Put all candidates on the list of speakers"
 msgstr "Alle Kandidaten auf die Redeliste setzen"
@@ -4361,7 +4473,7 @@ msgid ""
 "managers."
 msgstr ""
 "Empfehlungen von Anträgen in einem solchen Zustand können nur von "
-"Antragsverwaltern gesehen werden."
+"Antragsverwaltenden gesehen werden."
 
 msgid "Recommendation reset"
 msgstr "Empfehlung zurückgesetzt"
@@ -4433,9 +4545,6 @@ msgstr "Link entfernen"
 msgid "Remove me"
 msgstr "Entferne mich"
 
-msgid "Remove option"
-msgstr "Option entfernen"
-
 msgid "Remove point of order"
 msgstr "GO-Antrag entfernen"
 
@@ -4466,6 +4575,9 @@ msgid ""
 msgstr ""
 "Erforderliche Komma- oder Semikolon-separierte Werte mit diesen Spaltennamen"
 " in der ersten Zeile:"
+
+msgid "Required majority"
+msgstr "Erforderliche Mehrheit"
 
 msgid "Required permissions to view this page:"
 msgstr "Erforderliches Recht um diese Seite zu sehen:"
@@ -4508,6 +4620,10 @@ msgstr "Auflösung und Größe"
 
 msgid "Restart livestream"
 msgstr "Livestream neustarten"
+
+msgid "Restrict definition of motion forwarding to organization admins"
+msgstr ""
+"Definition von Antragsweiterleitungen auf Organisationsadmins beschränken"
 
 msgid ""
 "Restrict delegation principals from adding themselves to the list of "
@@ -4602,6 +4718,15 @@ msgstr "Auswählen"
 msgid "Select all"
 msgstr "Alle auswählen"
 
+msgid "Select at least {{min}} and no more than {{max}} options"
+msgstr "Mindestens {{min}} und höchstens {{max}} Optionen wählen"
+
+msgid "Select at least {{num}} options"
+msgstr "Mindestens {{num}} Optionen wählen"
+
+msgid "Select at most {{num}} options"
+msgstr "Höchstens {{num}} Optionen wählen"
+
 msgid "Select file"
 msgstr "Datei auswählen"
 
@@ -4616,6 +4741,9 @@ msgstr "Teilnehmer*in auswählen"
 
 msgid "Select speaker"
 msgstr "Redner*in auswählen"
+
+msgid "Select {{num}} options"
+msgstr "Genau {{num}} Optionen wählen"
 
 msgid "Send"
 msgstr "Senden"
@@ -4691,7 +4819,7 @@ msgid "Set it manually"
 msgstr "manuell setzen"
 
 msgid "Set live voting enabled by default"
-msgstr "Live Abstimmung als Voreinstellung aktivieren"
+msgstr "Live-Stimmabgabe als Voreinstellung aktivieren"
 
 msgid "Set lock out ..."
 msgstr "Ausgeschlossen setzen ..."
@@ -4747,8 +4875,11 @@ msgstr "Heimatgremium setzen/entfernen"
 msgid "Set/remove meeting"
 msgstr "Veranstaltung setzen/entfernen"
 
-msgid "Sets this projector as the reference for the current list of speakers"
-msgstr "Diesen Projektor als Referenz für die aktuelle Redeliste setzen."
+msgid ""
+"Sets this projector as the reference for the autopilot and the current list "
+"of speakers"
+msgstr ""
+"Diesen Projektor als Referenz für Autopilot und aktuelle Redeliste setzen"
 
 msgid "Settings"
 msgstr "Einstellungen"
@@ -4884,6 +5015,9 @@ msgstr ""
 "Zeigt das angegebene Bild als Applaus-Partikel. Bildformatempfehlung: "
 "24x24px, PNG, JPG oder SVG"
 
+msgid "Simple majority"
+msgstr "Einfache Mehrheit"
+
 msgid "Single Sign-On settings"
 msgstr "Single Sign-On-Einstellungen"
 
@@ -4927,6 +5061,9 @@ msgstr "Anträge sortieren nach"
 
 msgid "Sort participant names on single votes projection by"
 msgstr "Teilnehmendennamen auf Einzelstimmenprojektion sortieren nach"
+
+msgid "Sort voting results by amount of votes"
+msgstr "Abstimmungsgebnisse nach Stimmanzahl sortieren"
 
 msgid "Sort workflow"
 msgstr "Arbeitsablauf sortieren"
@@ -5066,8 +5203,23 @@ msgstr "Passende Accounts gefunden"
 msgid "Sum of votes"
 msgstr "Summe der Einzelstimmen"
 
+msgid "Sum of votes without general abstain"
+msgstr "Summe der Stimmen ohne generelle Enthaltung"
+
+msgid "Sum of votes without general approval"
+msgstr "Summe der Stimmen ohne generelle Zustimmung"
+
 msgid "Sum of votes without general options"
 msgstr "Summe der Stimmen ohne generelle Optionen"
+
+msgid "Sum of votes without general rejection"
+msgstr "Summe der Stimmen ohne generelle Ablehnung"
+
+msgid "Sum of votes without none of the above"
+msgstr ""
+
+msgid "Sum the cast ballots"
+msgstr "Abgegebene Stimmzettel zusammenaddieren"
 
 msgid "Summary"
 msgstr "Zusammenfassung"
@@ -5080,9 +5232,6 @@ msgstr "Zusammenfassung der Änderungen:"
 
 msgid "Superadmin"
 msgstr "Superadmin"
-
-msgid "Superadmin actions"
-msgstr "Superadmin-Aktionen"
 
 msgid "Superadmin settings"
 msgstr "Superadmin-Einstellungen"
@@ -5111,6 +5260,9 @@ msgstr "Wechseln"
 msgid "System"
 msgstr "System"
 
+msgid "Table"
+msgstr "Tabelle"
+
 msgid "Table of contents"
 msgstr "Inhaltsverzeichnis"
 
@@ -5128,9 +5280,6 @@ msgstr "Text"
 
 msgid "Text color"
 msgstr "Textfarbe"
-
-msgid "Text for this option couldn't load."
-msgstr "Der Text für diese Option konnte nicht geladen werden."
 
 msgid "Text import"
 msgstr "Textimport"
@@ -5150,8 +5299,9 @@ msgstr "Der Account ist inaktiv."
 msgid "The affected columns will not be imported."
 msgstr "Die betroffenen Spalten werden nicht importiert."
 
-msgid "The assembly may decide:"
-msgstr "Die Versammlung möge beschließen:"
+msgid "The agenda item was successfully copied to {} meeting(s)"
+msgstr ""
+"Die Tagesordnungspunkte wurden erfolgreich in {} Veranstaltung(en) kopiert."
 
 msgid "The event manager has not set up a legal notice yet."
 msgstr "Der Veranstalter hat noch kein Impressum hinterlegt."
@@ -5225,6 +5375,9 @@ msgstr "Der Prozess hat möglicherweise aufgehört zu laufen."
 msgid "The process will be started. Please wait!"
 msgstr "Der Prozess wird gestartet. Bitte warten!"
 
+msgid "The projected title is"
+msgstr "Der projizierte Titel lautet"
+
 msgid "The request could not be sent. Check your connection."
 msgstr ""
 "Die Anfrage konnte nicht gesendet werden. Überprüfen Sie Ihre Verbindung."
@@ -5257,12 +5410,6 @@ msgstr ""
 "%user% besitzen keine E-Mail-Adressen; E-Mails konnte daher nicht gesendet "
 "werden."
 
-msgid "There are not enough options."
-msgstr "Es gibt nicht genug Optionen."
-
-msgid "There is an error in your vote."
-msgstr "Es gibt ein Fehler in Ihrer Stimme."
-
 msgid "There is an error with this amendment. Please edit it manually."
 msgstr ""
 "In diesem Änderungsantrag ist ein Fehler. Bitte bearbeiten Sie den Text "
@@ -5282,9 +5429,6 @@ msgid ""
 msgstr ""
 "Es scheint ein Problem bei der Verbindung zu unseren Diensten zu geben. "
 "Überprüfen Sie Ihre Verbindung oder versuchen Sie es später noch einmal."
-
-msgid "There should be at least 2 options."
-msgstr "Es müssen mindestens 2 Optionen vorhanden sein."
 
 msgid "Thereof point of orders"
 msgstr "davon Geschäftsordnungsanträge"
@@ -5317,9 +5461,6 @@ msgstr "Diese Aktion entfernt Sie aus einer oder mehreren Veranstaltungen."
 msgid "This amendment has change recommendations."
 msgstr "Dieser Änderungsantrag hat Änderungsempfehlungen."
 
-msgid "This ballot contains deleted users."
-msgstr "Der Wahlgang enthält gelöschte Nutzer."
-
 msgid "This change collides with another one."
 msgstr "Diese Änderung kollidiert mit einer anderen."
 
@@ -5334,9 +5475,6 @@ msgstr "Dieses Feld ist erforderlich."
 
 msgid "This file will also be deleted from all meetings."
 msgstr "Diese Datei wird auch aus allen Veranstaltungen gelöscht."
-
-msgid "This is not a number."
-msgstr "Dies ist keine Zahl."
 
 msgid ""
 "This may diminish your ability to do things in this meeting and you may not "
@@ -5458,9 +5596,6 @@ msgstr "Folgender Status wird für alle ausgewählten Anträge gesetzt:"
 msgid "This will set the workflow for all selected motions:"
 msgstr "Folgender Arbeitsablauf wird für alle ausgewählten Anträge gesetzt:"
 
-msgid "Thoroughly check datastore (unsafe)"
-msgstr "Gründliche Überprüfung des Datastores (unsicher)"
-
 msgid "Threefold repetition! It's a draw!"
 msgstr "Dreimalige Wiederholung! Es ist ein Unentschieden!"
 
@@ -5470,8 +5605,14 @@ msgstr "Kachelansicht"
 msgid "Time"
 msgstr "Zeit"
 
+msgid "Time (mm:ss)"
+msgstr "Zeit (mm:ss)"
+
 msgid "Time and traffic light"
 msgstr "Zeit und Ampel"
+
+msgid "Time zone"
+msgstr "Zeitzone"
 
 msgid "Timer"
 msgstr "Timer"
@@ -5493,6 +5634,12 @@ msgstr "Titel für PDF-Dokumente von Anträgen"
 
 msgid "Title for access data and welcome PDF"
 msgstr "Titel für das Zugangsdaten- und Begrüßungs-PDF"
+
+msgid "Title, text, visibility and comment are copied by default."
+msgstr "Titel, Text, Sichtbarkeit und Kommentar werden standardmäßig kopiert."
+
+msgid "To"
+msgstr "Bis"
 
 msgid "To start your search press Enter or the search icon"
 msgstr "Zum Starten der Suche Enter oder das Suchsymbol drücken."
@@ -5524,6 +5671,9 @@ msgstr "Themen aktualisiert"
 msgid "Topics with warnings (will be skipped)"
 msgstr "Themen mit Warnungen (werden übersprungen)"
 
+msgid "Total"
+msgstr "Gesamt"
+
 msgid "Total accounts"
 msgstr "Accounts insgesamt"
 
@@ -5539,9 +5689,6 @@ msgstr "Gesamtzeit"
 msgid "Total topics"
 msgstr "Themen insgesamt"
 
-msgid "Total votes cast"
-msgstr "Abgegebene Stimmen"
-
 msgid "Touch the book icon to enter text"
 msgstr "Tippen Sie auf das Buch-Icon, um den Text zu bearbeiten."
 
@@ -5553,6 +5700,9 @@ msgstr "Fehlerbehebung"
 
 msgid "Try reconnect"
 msgstr "Verbindung wiederherstellen"
+
+msgid "Two thirds majority"
+msgstr "Zwei-Drittel-Mehrheit"
 
 msgid "URL"
 msgstr "URL"
@@ -5569,9 +5719,6 @@ msgstr "unerledigt"
 msgid "Unique speakers"
 msgstr "Eindeutige Redner*innen"
 
-msgid "Unknown participant"
-msgstr "Unbekannte*r Teilnehmer*in"
-
 msgid "Unknown user"
 msgstr "Unbekannter Nutzer"
 
@@ -5580,6 +5727,9 @@ msgstr "Nicht veröffentlichen"
 
 msgid "Unsaved changes will not be applied."
 msgstr "Nicht gespeicherte Änderungen werden nicht übernommen."
+
+msgid "Unselect majority"
+msgstr "Mehrheit abwählen"
 
 msgid "Unsupport"
 msgstr "Unterstützung zurückziehen"
@@ -5600,9 +5750,6 @@ msgstr ""
 msgid "Use color"
 msgstr "Farbe verwenden"
 
-msgid "Use the following custom number"
-msgstr "Verwende die folgende benutzerdefinierte Anzahl"
-
 msgid "Used for WLAN QRCode projection."
 msgstr "Wird für die Projektion des WLAN-QR-Codes verwendet."
 
@@ -5610,9 +5757,6 @@ msgid "Used for invitation emails and QRCode in PDF of access data."
 msgstr ""
 "Wird für Einladungs-E-Mails sowie WLAN-QR-Code im Zugangsdaten-PDF "
 "verwendet."
-
-msgid "User"
-msgstr "Benutzer"
 
 msgid "User not found."
 msgstr "Benutzer nicht gefunden."
@@ -5643,8 +5787,14 @@ msgstr ""
 "Die Verwendung von OpenSlides über HTTP wird nicht unterstützt. Aktivieren "
 "Sie HTTPS, um fortzufahren."
 
-msgid "Valid votes"
-msgstr "Gültige Stimmen"
+msgid "Valid ballots"
+msgstr "Gültige Stimmzettel"
+
+msgid "Value must be positive."
+msgstr "Wert muss positiv sein."
+
+msgid "Value must not be negative."
+msgstr "Wert darf nicht negativ sein."
 
 msgid "View"
 msgstr "Ansicht"
@@ -5679,6 +5829,9 @@ msgstr "Stimme abgegeben"
 msgid "Votes"
 msgstr "Stimmen"
 
+msgid "Votes on different options"
+msgstr ""
+
 msgid "Voting"
 msgstr "Stimmabgabe"
 
@@ -5693,16 +5846,6 @@ msgstr "Abstimmung erstellt"
 
 msgid "Voting deleted"
 msgstr "Abstimmung gelöscht"
-
-msgid "Voting duration"
-msgstr "Dauer der Stimmabgabe"
-
-msgid ""
-"Voting ends after short (some seconds/minutes) or long (some days/weeks) "
-"time period."
-msgstr ""
-"Die Stimmabgabe endet nach kurzer (einige Sekunden/Minuten) oder langer "
-"(einige Tage/Wochen) Zeitspanne."
 
 msgid "Voting in progress"
 msgstr "Stimmabgabe läuft"
@@ -5749,12 +5892,6 @@ msgstr "Abstimmung beendet/veröffentlicht"
 msgid "Voting successful."
 msgstr "Stimmabgabe erfolgreich."
 
-msgid "Voting type"
-msgstr "Art der Stimmabgabe"
-
-msgid "Votings"
-msgstr "Stimmabgaben"
-
 msgid "WLAN encryption"
 msgstr "WLAN-Verschlüsselung"
 
@@ -5784,19 +5921,6 @@ msgstr ""
 "Sie diesen Antrag trotzdem löschen wollen?"
 
 msgid ""
-"Warning: Amendments or change recommendations exist for this motion. Editing"
-" this text will likely impact them negatively. Particularily, amendments "
-"might become unusable if the paragraph they affect is deleted, or change "
-"recommendations might lose their reference line completely."
-msgstr ""
-"Warnung: Zu diesem Antrag gibt es Änderungsanträge oder "
-"Änderungsempfehlungen. Die Bearbeitung dieses Textes wird sich "
-"wahrscheinlich negativ auf diese auswirken. Insbesondere können "
-"Änderungsanträge unbrauchbar werden, wenn der Absatz, auf den sie "
-"referenzieren, gelöscht wird, oder Änderungsempfehlungen können den Bezug "
-"auf die geänderten Zeilen verlieren."
-
-msgid ""
 "Warning: At least one of the selected motions has amendments, these will be "
 "deleted as well. Do you want to delete anyway?"
 msgstr ""
@@ -5809,6 +5933,13 @@ msgstr ""
 "Warnung: Es kann zu Datenverlusten kommen, da sich Accounts in der gleichen "
 "Veranstaltung befinden."
 
+msgid ""
+"Warning: List of speakers cannot be copied because person is speaking, has "
+"an open point of order or intervention."
+msgstr ""
+"Warnung: Die Redeliste kann nicht kopiert werden, da eine Person gerade "
+"spricht bzw. einen noch offenen GO-Antrag oder Kurzintervention hat."
+
 msgid "Warning: This projector will be set to visible"
 msgstr "Warnung: Dieser Projektor wird auf sichtbar gesetzt"
 
@@ -5817,9 +5948,6 @@ msgstr "Wurde in diese Veranstaltung weitergeleitet"
 
 msgid "Web interface header logo"
 msgstr "Web-Interface-Kopfzeilen-Logo"
-
-msgid "Welcome to OpenSlides"
-msgstr "Willkommen bei OpenSlides"
 
 msgid "What is new?"
 msgstr "Was ist neu?"
@@ -5851,9 +5979,6 @@ msgstr "WLAN"
 
 msgid "Wifi access data"
 msgstr "WLAN-Zugangsdaten"
-
-msgid "Wifi name"
-msgstr "WLAN-Name"
 
 msgid ""
 "Will be displayed as label before selected recommendation. Use an empty "
@@ -5901,6 +6026,9 @@ msgstr "Ja/Nein"
 msgid "Yes/No per candidate"
 msgstr "Ja/Nein pro Kandidat"
 
+msgid "Yes/No per list"
+msgstr "Ja/Nein pro Liste"
+
 msgid "Yes/No/Abstain"
 msgstr "Ja/Nein/Enthaltung"
 
@@ -5930,6 +6058,9 @@ msgstr "Sie sind nicht berechtigt alle Stimmberechtigte zu sehen."
 
 msgid "You are not allowed to see the livestream"
 msgstr "Sie sind nicht berechtigt den Livestream zu sehen."
+
+msgid "You are not part of this meeting."
+msgstr "Sie sind nicht Teil dieser Veranstaltung."
 
 msgid "You are not supposed to be here..."
 msgstr "Sie sollten nicht hier sein ..."
@@ -5991,17 +6122,30 @@ msgstr ""
 "Sie können diese Veranstaltung nicht öffnen, da Sie keiner Gruppe zugewiesen"
 " sind."
 
+msgid "You cannot set yourself as inactive."
+msgstr "Sie dürfen sich nicht selbst auf inaktiv setzen."
+
 msgid "You cannot vote since your vote right is delegated."
 msgstr "Sie können nicht abstimmen, solange Ihr Stimmrecht übertragen ist."
 
 msgid "You do not have the permission to vote."
 msgstr "Sie haben nicht die Berechtigung zur Stimmabgabe."
 
+msgid "You exceeded the maximum amount of options."
+msgstr "Sie haben die maximale Anzahl von Optionen erreicht."
+
+msgid "You exceeded the maximum amount of votes."
+msgstr "Sie haben die maximale Anzahl von Stimmen erreicht."
+
 msgid "You have already voted."
 msgstr "Sie haben bereits Ihre Stimme abgegeben."
 
 msgid "You have to be logged in to be able to vote."
 msgstr "Sie müssen sich anmelden um Ihre Stimme abgeben zu können."
+
+msgid "You have to be part of this meeting to write messages."
+msgstr ""
+"Sie müssen Teil dieser Veranstaltung sein um Nachrichten zu schreiben."
 
 msgid "You have to be present to add yourself."
 msgstr "Sie müssen anwesend sein, um sich selbst hinzuzufügen."
@@ -6018,18 +6162,17 @@ msgstr "Sie müssen sechs Hexadezimalstellen eingeben"
 msgid "You have to fill this field."
 msgstr "Sie müssen diese Feld ausfüllen."
 
+msgid "You must be admin in target meeting."
+msgstr "Sie müssen Admin in der Zielveranstaltung sein."
+
+msgid "You must provide more than the minimum amount of votes."
+msgstr "Sie müssen mehr als die Mindestanzahl an Stimmen abgeben."
+
+msgid "You must select more than the minimum amount of options."
+msgstr "Sie müssen mehr als die Mindestanzahl an Optionen auswählen."
+
 msgid "You override the personally set password!"
 msgstr "Sie überschreiben hiermit das persönlich gesetzte Passwort!"
-
-msgid "You reached the maximum amount of votes. Deselect one option first."
-msgstr ""
-"Sie haben die maximale Anzahl von Stimmen erreicht. Deselektieren Sie zuerst"
-" eine Auswahl."
-
-msgid "You reached the maximum amount of votes. Deselect somebody first."
-msgstr ""
-"Sie haben die maximale Anzahl von Stimmen erreicht. Deselektieren Sie zuerst"
-" eine Auswahl."
 
 msgid ""
 "You will be logged out when you change your password. You must then log in "
@@ -6040,6 +6183,28 @@ msgstr ""
 
 msgid "You won!"
 msgstr "Du hast gewonnen!"
+
+msgid "Your account is not in meeting."
+msgstr "Ihr Account ist kein Teil einer Veranstaltung."
+
+msgid "Your account is not in this meeting."
+msgstr "Ihr Account ist kein Teil dieser Veranstaltung."
+
+msgid ""
+"Your account is not present. If status just changed focus this element again"
+" to get accurate present status."
+msgstr ""
+"Ihr Account ist nicht anwesend. Sollte sich der Status gerade geändert "
+"haben, fokussieren Sie dieses Element erneut, um den genauen "
+"Anwesenheitsstatus zu erhalten."
+
+msgid ""
+"Your account is present. If status just changed focus this element again to "
+"get accurate present status."
+msgstr ""
+"Ihr Account ist anwesend. Sollte sich der Status gerade geändert haben, "
+"fokussieren Sie dieses Element erneut, um den genauen Anwesenheitsstatus zu "
+"erhalten."
 
 msgid "Your browser"
 msgstr "Ihr Browser"
@@ -6065,8 +6230,12 @@ msgstr "Dein Gegner hat gewonnen!"
 msgid "Your password has been reset successfully!"
 msgstr "Ihr Passwort wurde erfolgreich zurückgesetzt!"
 
-msgid "Your votes"
-msgstr "Ihre Stimmen"
+msgid ""
+"Your vote was rejected because your IP address is not in the allowed IP "
+"range."
+msgstr ""
+"Ihre Stimme wurde abgelehnt, da Ihre IP-Adresse nicht im zulässigen IP-"
+"Bereich liegt."
 
 msgid "Your voting right was delegated to another person."
 msgstr "Ihr Stimmrecht wurde an eine andere Person übertragen."
@@ -6081,9 +6250,6 @@ msgid "[Begin speech] starts the countdown, [End speech] stops the countdown."
 msgstr ""
 "[Rede beginnen] startet den Countdown, [Rede beenden] stoppt den Countdown."
 
-msgid "[Place for your welcome and help text.]"
-msgstr "[Platz für Ihren Begrüßungs- und Hilfetext.]"
-
 msgid "absent"
 msgstr "abwesend"
 
@@ -6095,6 +6261,10 @@ msgstr "aktiv"
 
 msgid "add group(s)"
 msgstr "Gruppe(n) hinzufügen"
+
+msgid "agenda items were successfully copied to {} meeting(s)"
+msgstr ""
+"Tagesordnungspunkte wurden erfolgreich in {} Veranstaltung(en) kopiert."
 
 msgid "already exists"
 msgstr "existiert bereits"
@@ -6136,9 +6306,6 @@ msgstr ""
 msgid "change recommendations"
 msgstr "Änderungsempfehlungen"
 
-msgid "committee-example"
-msgstr "gremien-beispiel"
-
 msgid "connecting ..."
 msgstr "Verbindungsaufbau ..."
 
@@ -6157,8 +6324,14 @@ msgstr "erstellt"
 msgid "custom"
 msgstr "benutzerdefiniert"
 
+msgid "custom sort"
+msgstr "benutzerdefinierte Sortierung"
+
 msgid "dateless"
 msgstr "zeitlos"
+
+msgid "default sort"
+msgstr "voreingestellte Sortierung"
 
 msgid "delete"
 msgstr "löschen"
@@ -6178,9 +6351,6 @@ msgstr "divers"
 msgid "e.g. for online meetings"
 msgstr "z. B. für Online-Versammlungen"
 
-msgid "emails"
-msgstr "E-Mails"
-
 msgid "ended"
 msgstr "beendet"
 
@@ -6193,8 +6363,8 @@ msgstr "extern"
 msgid "female"
 msgstr "weiblich"
 
-msgid "finished (unpublished)"
-msgstr "abgeschlossen (unveröffentlicht)"
+msgid "finished"
+msgstr "abgeschlossen"
 
 msgid "from delegated votes"
 msgstr "aus Stimmrechtsübertragungen"
@@ -6213,9 +6383,6 @@ msgstr "grau"
 
 msgid "has been imported"
 msgstr "wurden importiert"
-
-msgid "has saved his work on this motion."
-msgstr "hat die Arbeit an diesem Antrag gespeichert."
 
 msgid "have been created"
 msgstr "wurden erstellt"
@@ -6265,9 +6432,6 @@ msgstr "ausgeschlossen"
 msgid "logged-in users"
 msgstr "angemeldete Accounts"
 
-msgid "long running"
-msgstr "langlaufend"
-
 msgid "majority"
 msgstr "Mehrheit"
 
@@ -6289,17 +6453,14 @@ msgstr "Anträge"
 msgid "move ..."
 msgstr "verschieben ..."
 
+msgid "named"
+msgstr "namentlich"
+
 msgid "natural person"
 msgstr "natürliche Person"
 
 msgid "no natural person"
 msgstr "keine natürliche Person"
-
-msgid "nominal"
-msgstr "namentlich"
-
-msgid "nominal (anonymized)"
-msgstr "namentlich (anonymisiert)"
 
 msgid "non-binary"
 msgstr "nichtbinär"
@@ -6322,8 +6483,8 @@ msgstr "von"
 msgid "of which"
 msgstr "davon"
 
-msgid "of which %num% not permissable"
-msgstr "davon %num% nicht zulässig"
+msgid "open"
+msgstr "offen"
 
 msgid "open votes"
 msgstr "offene Stimmabgaben"
@@ -6367,20 +6528,20 @@ msgstr "gelöschter Nutzer"
 msgid "represented by"
 msgstr "vertreten durch"
 
-msgid "represented by old account of"
-msgstr "vertreten durch alten Account von"
-
 msgid "reset"
 msgstr "zurückgesetzt"
+
+msgid "secret"
+msgstr "geheim"
 
 msgid "selected"
 msgstr "ausgewählt"
 
-msgid "short running"
-msgstr "kurzlaufend"
-
 msgid "single-line"
 msgstr "einzeilig"
+
+msgid "speakers"
+msgstr "Redner*innen"
 
 msgid "started"
 msgstr "gestartet"
@@ -6406,17 +6567,14 @@ msgstr "zweizweilig"
 msgid "undocumented"
 msgstr "nicht erfasst"
 
+msgid "unpublished"
+msgstr "unveröffentlicht"
+
 msgid "updated"
 msgstr "aktualisiert"
 
 msgid "version"
 msgstr "Version"
-
-msgid "votes per candidate"
-msgstr "Stimmen pro Kandidat*in"
-
-msgid "votes per option"
-msgstr "Stimmen pro Option"
 
 msgid "was"
 msgstr "wurde"
@@ -6435,9 +6593,6 @@ msgstr "werden aktualisiert"
 
 msgid "with"
 msgstr "mit"
-
-msgid "without structure level"
-msgstr "ohne Gliederungsebene"
 
 msgid "yellow"
 msgstr "gelb"
@@ -6493,6 +6648,34 @@ msgstr "Standardprojektor"
 msgid "Delegates"
 msgstr "Delegierte"
 
+msgid ""
+"Invalid date for column {{field}}: Got {{content}}; expected format YYYY-MM-"
+"DD"
+msgstr ""
+"Ungültiges Datum für die Spalte {{field}}: Es wurde {{content}} gefunden; "
+"erwartetes Format JJJJ-MM-TT"
+
+msgid ""
+"Invalid format for column {{field}}: Got {{content}}; expected boolean (e.g."
+" '1' for yes, '0' for no)"
+msgstr ""
+"Ungültiges Format für die Spalte {{field}}: Es wurde {{content}} erhalten; "
+"erwartet wurde ein boolescher Wert (z. B. „1“ für „Ja“, „0“ für „Nein“)"
+
+msgid ""
+"Invalid format for column {{field}}: Got {{content}}; expected decimal "
+"number with point separation (e.g. 1.234567)"
+msgstr ""
+"Ungültiges Format für die Spalte {{field}}: Es wurde {{content}} erhalten; "
+"erwartet wurde eine Dezimalzahl mit Punkt als Trennzeichen (z. B. 1.234567)"
+
+msgid ""
+"Invalid format for column {{field}}: Got {{content}}; expected integer (i.e."
+" a natural number)"
+msgstr ""
+"Ungültiges Format für die Spalte {{field}}: Es wurde {{content}} erhalten; "
+"erwartet wurde eine ganze (natürliche) Zahl"
+
 msgid "No concernment"
 msgstr "Nichtbefassung"
 
@@ -6523,6 +6706,12 @@ msgstr "Redezeit"
 msgid "Staff"
 msgstr "Mitarbeitende"
 
+msgid "The assembly may decide:"
+msgstr "Die Versammlung möge beschließen:"
+
+msgid "Welcome to OpenSlides"
+msgstr "Willkommen bei OpenSlides"
+
 #, python-brace-format
 msgid ""
 "You are receiving this email because you have requested a new password for your OpenSlides account.\n"
@@ -6539,6 +6728,9 @@ msgstr ""
 "\n"
 "Der Link wird 10 Minuten lang gültig sein."
 
+msgid "[Place for your welcome and help text.]"
+msgstr "[Platz für Ihren Begrüßungs- und Hilfetext.]"
+
 msgid "accepted"
 msgstr "angenommen"
 
@@ -6547,9 +6739,6 @@ msgstr "vertagt"
 
 msgid "in progress"
 msgstr "in Bearbeitung"
-
-msgid "name"
-msgstr "Name"
 
 msgid "not concerned"
 msgstr "nicht befasst"
@@ -6574,3 +6763,9 @@ msgstr "eingereicht"
 
 msgid "withdrawn"
 msgstr "zurückgezogen"
+
+msgid "Please vote now!"
+msgstr "Bitte stimmen Sie jetzt ab!"
+
+msgid "Wifi name"
+msgstr "WLAN-Name"

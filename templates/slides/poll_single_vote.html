@@ -56,7 +56,7 @@
               </div>
             {{ else if .HasResults }}
               <div>
-                {{ Loc.Get "Valid votes" }}:
+                {{ Loc.Get "Valid ballots" }}:
                 {{ .Data.TotalVotesvalid }}
                 {{ if .ShowValidVotesPercent }}
                   ({{ .Data.PercVotesvalid }} %)
