@@ -53,7 +53,7 @@
               {{ end }}
               {{ if or (ne .Poll.Config.OnehundredPercentBase "cast") (not .Data.TotalInvalidvotes.IsZero) }}
                 <tr class="valid-votes-row">
-                  <td>{{ Loc.Get "Valid votes" }}</td>
+                  <td>{{ Loc.Get "Valid ballots" }}</td>
                   <td class="result-cell-definition">{{ template "votesValue" .Data.TotalValidvotes }}</td>
                   {{ if .Data.PercValidvotes }}
                     <td class="result-cell-definition">{{ .Data.PercValidvotes }} %</td>
@@ -62,7 +62,7 @@
               {{ end }}
               {{ if not .Data.TotalInvalidvotes.IsZero }}
                 <tr class="invalid-votes-row">
-                  <td>{{ Loc.Get "Invalid votes" }}</td>
+                  <td>{{ Loc.Get "Invalid ballots" }}</td>
                   <td class="result-cell-definition">{{ template "votesValue" .Data.TotalInvalidvotes }}</td>
                   {{ if .Data.PercInvalidvotes }}
                     <td class="result-cell-definition">{{ .Data.PercInvalidvotes }} %</td>
@@ -84,7 +84,7 @@
               {{ end }}
               {{ if or (eq .Poll.Config.OnehundredPercentBase "cast") (not .Data.TotalInvalidvotes.IsZero) }}
                 <tr class="valid-votes-row">
-                  <td>{{ Loc.Get "Casted ballots" }}</td>
+                  <td>{{ Loc.Get "Cast ballots" }}</td>
                   <td class="result-cell-definition">{{ template "votesValue" .Data.TotalValidvotes }}</td>
                   {{ if eq .Poll.Config.OnehundredPercentBase "cast" }}
                     <td class="result-cell-definition">100 %</td>

@@ -320,7 +320,7 @@ func pollSelectionTable(
 	if config.OnehundredPercentBase != dstypes.PollConfigSelection_OnehundredPercentBaseCast {
 		valid := decimal.NewFromInt(result.VotesValid())
 		data.Sums = append(data.Sums, pollSlideTableSum{
-			Name:  req.Locale.Get("Valid votes"),
+			Name:  req.Locale.Get("Valid ballots"),
 			Total: valid,
 		})
 
@@ -332,7 +332,7 @@ func pollSelectionTable(
 	if result.VotesInvalid() > 0 {
 		invalid := decimal.NewFromInt(result.VotesInvalid())
 		data.Sums = append(data.Sums, pollSlideTableSum{
-			Name:  req.Locale.Get("Invalid votes"),
+			Name:  req.Locale.Get("Invalid ballots"),
 			Total: invalid,
 		})
 
@@ -344,7 +344,7 @@ func pollSelectionTable(
 	if result.VotesCast() > 0 && config.OnehundredPercentBase == dstypes.PollConfigSelection_OnehundredPercentBaseCast {
 		cast := decimal.NewFromInt(result.VotesCast())
 		data.Sums = append(data.Sums, pollSlideTableSum{
-			Name:  req.Locale.Get("Total votes cast"),
+			Name:  req.Locale.Get("Cast ballots"),
 			Total: cast,
 		})
 
@@ -375,21 +375,21 @@ func pollTableSums(locale *i18n.ProjectorLocale, result viewmodels.PollResult, s
 	sums := []pollSlideTableSum{}
 	if result.VotesInvalid() > 0 || !showCast {
 		sums = append(sums, pollSlideTableSum{
-			Name:  locale.Get("Valid votes"),
+			Name:  locale.Get("Valid ballots"),
 			Total: decimal.NewFromInt(result.VotesValid()),
 		})
 	}
 
 	if result.VotesInvalid() > 0 {
 		sums = append(sums, pollSlideTableSum{
-			Name:  locale.Get("Invalid votes"),
+			Name:  locale.Get("Invalid ballots"),
 			Total: decimal.NewFromInt(result.VotesInvalid()),
 		})
 	}
 
 	if result.VotesInvalid() > 0 || showCast {
 		sums = append(sums, pollSlideTableSum{
-			Name:  locale.Get("Total votes cast"),
+			Name:  locale.Get("Cast ballots"),
 			Total: decimal.NewFromInt(result.VotesCast()),
 		})
 	}
