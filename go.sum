@@ -1,7 +1,7 @@
 github.com/Microsoft/go-winio v0.6.4 h1:kJF2pamtYCWXf0xAT8sAkwKC0pMl2HYBrRPHAqyUc+g=
 github.com/Microsoft/go-winio v0.6.4/go.mod h1:1xl5JXG4ze/m74GH6Dc4Mwxfc3VL5siRVQjIAlHH07U=
-github.com/OpenSlides/openslides-go v0.0.0-20261216120937-de0c9d207adf h1:KRJxF4vP4dli/JBfT2AX7pS84lmn8en+IsYPywTZlIU=
-github.com/OpenSlides/openslides-go v0.0.0-20261216120937-de0c9d207adf/go.mod h1:+4sTC++ckGUvhyeImCHnJHUXADMDm8jRxnOyeNhsMF0=
+github.com/OpenSlides/openslides-go v0.0.0-20261216193030-b04a4fec590c h1:OW+J4OUuOaHabROdHz1whPxawUMifuNBA6qtow2a97w=
+github.com/OpenSlides/openslides-go v0.0.0-20261216193030-b04a4fec590c/go.mod h1:+4sTC++ckGUvhyeImCHnJHUXADMDm8jRxnOyeNhsMF0=
 github.com/caarlos0/env/v6 v6.10.1 h1:t1mPSxNpei6M5yAeu1qtRdPAK29Nbcf/n3G7x+b3/II=
 github.com/caarlos0/env/v6 v6.10.1/go.mod h1:hvp/ryKXKipEkcuYjs9mI4bBCg+UI0Yhgm5Zu0ddvwc=
 github.com/cenkalti/backoff/v5 v5.0.3 h1:ZN+IMa753KfX5hd8vVaMixjnqRZ3y8CuJKRKj1xcsSM=
