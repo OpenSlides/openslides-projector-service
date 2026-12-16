@@ -3,7 +3,7 @@ module github.com/OpenSlides/openslides-projector-service
 go 1.27.0
 
 require (
-	github.com/OpenSlides/openslides-go v0.0.0-20261216121137-11c5c3316410
+	github.com/OpenSlides/openslides-go v0.0.0-20261216174243-70a9b73bccd9
 	github.com/caarlos0/env/v6 v6.10.1
 	github.com/leonelquinteros/gotext v1.7.2
 	github.com/rs/zerolog v1.35.1
