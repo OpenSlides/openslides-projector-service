@@ -7,8 +7,8 @@ msgstr ""
 "Language: \n"
 "X-Generator: xgotext\n"
 
-#: projector/slide/poll_chart.go:83
 #: templates/slides/poll.html
+#: templates/slides/poll_single_vote.html
 #: templates/slides/poll_single_vote.html
 msgid "Abstain"
 msgstr ""
@@ -17,31 +17,20 @@ msgstr ""
 msgid "Agenda"
 msgstr ""
 
-#: projector/slide/motion.go:333
-msgid "Amendment"
+#: templates/slides/current_structure_level_list.html
+msgid "Answer to intervention"
 msgstr ""
 
 #: templates/slides/assignment.html
 msgid "Candidates"
 msgstr ""
 
-#: templates/slides/motion.html
-#: templates/slides/motion.html
-#: templates/slides/motion.html
-#: templates/slides/motion.html
-msgid "Change recommendation"
+#: templates/slides/poll_chart.html
+msgid "Cast ballots"
 msgstr ""
 
 #: templates/slides/motion.html
 msgid "Changed title"
-msgstr ""
-
-#: viewmodels/option.go:45
-msgid "Confirmation of the nomination list"
-msgstr ""
-
-#: projector/slide/poll.go:62
-msgid "Counting of votes is in progress ..."
 msgstr ""
 
 #: templates/slides/agenda_item_list.html
@@ -49,34 +38,17 @@ msgstr ""
 msgid "Election"
 msgstr ""
 
-#: projector/slide/poll.go:195
-msgid "Entitled present users"
-msgstr ""
-
-#: projector/slide/poll.go:189
+#: templates/slides/poll_chart.html
 #: templates/slides/poll_single_vote.html
 msgid "Entitled users"
 msgstr ""
 
-#: projector/slide/poll.go:154
-msgid "General abstain"
-msgstr ""
-
-#: projector/slide/poll.go:140
-msgid "General approval"
-msgstr ""
-
-#: projector/slide/poll.go:147
-msgid "General rejection"
-msgstr ""
-
-#: templates/slides/current_speaking_structure_level.html
 #: templates/slides/current_structure_level_list.html
 msgid "Intervention"
 msgstr ""
 
-#: projector/slide/poll.go:167
-msgid "Invalid votes"
+#: templates/slides/poll_chart.html
+msgid "Invalid ballots"
 msgstr ""
 
 #: templates/slides/list_of_speakers.html
@@ -93,8 +65,8 @@ msgstr ""
 msgid "Motion block"
 msgstr ""
 
-#: projector/slide/poll_chart.go:71
 #: templates/slides/poll.html
+#: templates/slides/poll_single_vote.html
 #: templates/slides/poll_single_vote.html
 msgid "No"
 msgstr ""
@@ -103,16 +75,16 @@ msgstr ""
 msgid "No changes at the text."
 msgstr ""
 
-#: projector/slide/poll.go:60
-msgid "No results yet"
-msgstr ""
-
 #: templates/slides/wifi_access_data.html
 msgid "Password"
 msgstr ""
 
 #: templates/slides/poll_single_vote.html
 msgid "Please vote now!"
+msgstr ""
+
+#: templates/slides/poll_chart.html
+msgid "Present entitled users"
 msgstr ""
 
 #: templates/slides/motion.html
@@ -141,27 +113,18 @@ msgstr ""
 msgid "Submitters"
 msgstr ""
 
-#: projector/slide/poll.go:174
-msgid "Total votes cast"
-msgstr ""
-
-#: projector/slide/assignment.go:27
 #: templates/slides/list_of_speakers.html
 msgid "Unknown user"
 msgstr ""
 
-#: projector/slide/poll.go:161
 #: templates/slides/poll_chart.html
 #: templates/slides/poll_single_vote.html
-msgid "Valid votes"
+msgid "Valid ballots"
 msgstr ""
 
 #: templates/slides/poll.html
+#: templates/slides/poll.html
 msgid "Votes"
-msgstr ""
-
-#: projector/slide/poll.go:66
-msgid "Voting in progress"
 msgstr ""
 
 #: templates/slides/wifi_access_data.html
@@ -172,17 +135,22 @@ msgstr ""
 msgid "Wifi name"
 msgstr ""
 
-#: projector/slide/poll_chart.go:59
 #: templates/slides/poll.html
 #: templates/slides/poll_single_vote.html
+#: templates/slides/poll_single_vote.html
 msgid "Yes"
+msgstr ""
+
+#: templates/slides/poll.html
+#: templates/slides/poll_chart.html
+msgid "majority"
 msgstr ""
 
 #: templates/slides/motion_block.html
 msgid "motions"
 msgstr ""
 
-#: templates/slides/motion.html
-#: templates/slides/motion.html
-msgid "rejected"
+#: templates/slides/poll.html
+#: templates/slides/poll_chart.html
+msgid "undocumented"
 msgstr ""
