@@ -3,13 +3,13 @@ module github.com/OpenSlides/openslides-projector-service
 go 1.27.0
 
 require (
-	github.com/OpenSlides/openslides-go v0.0.0-20261216174243-70a9b73bccd9
+	github.com/OpenSlides/openslides-go v0.0.0-20261217125245-ac1a058f15bb
 	github.com/caarlos0/env/v6 v6.10.1
 	github.com/leonelquinteros/gotext v1.7.2
 	github.com/rs/zerolog v1.35.1
 	github.com/shopspring/decimal v1.6.0
 	github.com/zolstein/sync-map v0.1.0
-	golang.org/x/text v0.44.0
+	golang.org/x/text v0.45.0
 )
 
 require (
@@ -22,8 +22,8 @@ require (
 	github.com/mattn/go-colorable v0.1.16 // indirect
 	github.com/mattn/go-isatty v0.0.24 // indirect
 	github.com/ostcar/topic v0.7.0 // indirect
-	golang.org/x/mod v0.42.0 // indirect
+	golang.org/x/mod v0.43.0 // indirect
 	golang.org/x/sync v0.25.0 // indirect
 	golang.org/x/sys v0.50.0 // indirect
-	golang.org/x/tools v0.52.0 // indirect
+	golang.org/x/tools v0.53.0 // indirect
 )
