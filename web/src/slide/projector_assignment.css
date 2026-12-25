@@ -1,3 +1,38 @@
+.assignment-slide {
+  display: flex;
+  flex-direction: column;
+  height: calc(var(--projector-inner-height) * 1px - 20px);
+}
+
 .assignment-container {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  min-height: 0;
   margin-top: calc(var(--projector-scroll) * -25px);
+}
+
+projector-assignment-candidates {
+  flex: 1;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.assignment-candidates-grid-container {
+  --grid-column-count: 1;
+  display: flow-root;
+}
+
+.assignment-candidates-grid-container ol,
+.assignment-candidates-grid-container ul {
+  --grid-layout-gap: 7.5px;
+  --grid-item--min-width: 200px;
+
+  --gap-count: calc(var(--grid-column-count) - 1);
+  --total-gap-width: calc(var(--gap-count) * var(--grid-layout-gap));
+  --grid-item--max-width: calc((100% - var(--total-gap-width)) / var(--grid-column-count));
+
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(max(var(--grid-item--min-width), var(--grid-item--max-width)), 1fr));
+  grid-gap: var(--grid-layout-gap);
 }
